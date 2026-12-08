@@ -1,16 +1,32 @@
-<nav class="site-nav" role="navigation" style="position:relative;z-index:10;padding:1.25rem 2rem;">
-  <div style="max-width:80rem;margin:0 auto;display:flex;justify-content:space-between;align-items:center;">
-    <a href="{{ .Site.BaseURL }}" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:0.04em;color:#fff;text-decoration:none;text-transform:uppercase;transition:color 0.2s ease;" onmouseover="this.style.color='#00e5ff'" onmouseout="this.style.color='#fff'">
-      {{ .Site.Title }}
+{{ $isES := eq .Language.Lang "es" }}
+<nav class="site-nav" aria-label="{{ if $isES }}Principal{{ else }}Primary{{ end }}">
+  <div class="site-nav__bar">
+    <a class="site-nav__brand" href="{{ .Site.Home.Permalink }}">
+      <span class="site-nav__mark" aria-hidden="true"></span>
+      <span class="site-nav__brand-text">{{ .Site.Title }}</span>
     </a>
-    <div style="display:flex;align-items:center;gap:1.75rem;">
+    <button
+      type="button"
+      class="site-nav__toggle"
+      aria-expanded="false"
+      aria-controls="site-nav-panel"
+      data-label-open="{{ if $isES }}Abrir menú{{ else }}Open menu{{ end }}"
+      data-label-close="{{ if $isES }}Cerrar menú{{ else }}Close menu{{ end }}"
+      aria-label="{{ if $isES }}Abrir menú{{ else }}Open menu{{ end }}"
+    >
+      <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+      <span class="site-nav__toggle-label">{{ if $isES }}Menú{{ else }}Menu{{ end }}</span>
+    </button>
+    <div id="site-nav-panel" class="site-nav__panel">
       {{ partial "i18nlist.html" . }}
       {{ if .Site.Menus.main }}
-        {{ range .Site.Menus.main }}
-          <a href="{{ .URL }}" style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:500;color:#8b8fa3;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s ease;" onmouseover="this.style.color='#00e5ff'" onmouseout="this.style.color='#8b8fa3'">
-            {{ .Name }}
-          </a>
-        {{ end }}
+        <ul class="site-nav__list">
+          {{ range .Site.Menus.main }}
+            <li>
+              <a class="site-nav__link{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} is-active{{ end }}" href="{{ .URL }}">{{ .Name }}</a>
+            </li>
+          {{ end }}
+        </ul>
       {{ end }}
     </div>
   </div>

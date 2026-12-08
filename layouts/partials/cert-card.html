@@ -1,4 +1,4 @@
-<a href="{{ .Permalink }}" class="summary-card">
+<a href="{{ .Permalink }}" class="summary-card js-reveal">
   {{ with .Params.image }}
     {{ $img := (trim . "/") | absURL }}
     <div class="summary-card__media">

@@ -1,4 +1,4 @@
-<a href="{{ .Permalink }}" class="summary-card">
+<a href="{{ .Permalink }}" class="summary-card js-reveal">
   {{ with .Params.featured_image }}
     {{ $img := (trim . "/") | absURL }}
     <div class="summary-card__media">
@@ -30,6 +30,6 @@
         <p class="summary-card__desc">{{ . | plainify | truncate 120 }}</p>
       {{ end }}
     {{ end }}
-    <span class="summary-card__cta">read more &rarr;</span>
+    <span class="summary-card__cta">{{ if eq .Language.Lang "es" }}Leer más{{ else }}read more{{ end }} &rarr;</span>
   </div>
 </a>
