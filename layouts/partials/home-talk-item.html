@@ -2,7 +2,7 @@
 {{ if $image }}
   {{ $image = (trim $image "/") | absURL }}
 {{ end }}
-<a href="{{ .Permalink }}" class="home-talk{{ if $image }} home-talk--has-image{{ end }}">
+<a href="{{ .Permalink }}" class="home-talk js-reveal{{ if $image }} home-talk--has-image{{ end }}">
   {{ if $image }}
     <div class="home-talk__thumb">
       <img src="{{ $image }}" alt="" loading="lazy" />

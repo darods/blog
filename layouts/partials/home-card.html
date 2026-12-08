@@ -5,7 +5,7 @@
   {{ $image = (trim $image "/") | absURL }}
 {{ end }}
 
-<a href="{{ $page.Permalink }}" class="home-card home-card--{{ $variant }}{{ if not $image }} home-card--no-image{{ end }}">
+<a href="{{ $page.Permalink }}" class="home-card home-card--{{ $variant }} js-reveal{{ if not $image }} home-card--no-image{{ end }}">
   {{ if $image }}
     <div class="home-card__media">
       <img src="{{ $image }}" alt="" loading="lazy" />

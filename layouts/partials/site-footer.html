@@ -1,14 +1,14 @@
-<footer style="background:#08080d;border-top:1px solid rgba(255,255,255,0.06);padding:1.5rem 2rem;" role="contentinfo">
-  <div style="max-width:80rem;margin:0 auto;display:flex;justify-content:space-between;align-items:center;">
-    <a style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;font-weight:500;color:#4b5068;text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;" href="{{ .Site.BaseURL }}">
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer__inner">
+    <a class="site-footer__copy" href="{{ .Site.Home.Permalink }}">
       &copy; {{ with .Site.Copyright | default .Site.Title }}{{ . | safeHTML }} {{ now.Format "2006" }}{{ end }}
     </a>
-    <div style="display:flex;gap:1.5rem;">
+    <div class="site-footer__links">
       {{ with .Site.Params.github }}
-        <a href="{{ . }}" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;font-weight:500;color:#4b5068;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s ease;" onmouseover="this.style.color='#00e5ff'" onmouseout="this.style.color='#4b5068'">GitHub</a>
+        <a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>
       {{ end }}
       {{ with .Site.Params.linkedin }}
-        <a href="{{ . }}" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;font-weight:500;color:#4b5068;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s ease;" onmouseover="this.style.color='#00e5ff'" onmouseout="this.style.color='#4b5068'">LinkedIn</a>
+        <a href="{{ . }}" target="_blank" rel="noopener">LinkedIn</a>
       {{ end }}
     </div>
   </div>
