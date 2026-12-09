@@ -1,0 +1,48 @@
+---
+import type { UI } from '../i18n';
+import type { Doc } from '../lib/content';
+import { fieldDate } from '../lib/content';
+import { cleanText, hugoTruncate, isoDate, monthYear, plainText } from '../lib/text';
+import { assetUrl } from '../lib/urls';
+
+interface Props {
+  doc: Doc;
+  href: string;
+  variant: 'experience' | 'project';
+  copy: UI;
+}
+
+const { doc, href, variant, copy } = Astro.props;
+const image = assetUrl(doc.data.featured_image);
+const start = fieldDate(doc, 'start');
+const end = fieldDate(doc, 'end');
+const dated = fieldDate(doc, 'date');
+const when = start
+  ? `${monthYear(start, true)} – ${end ? monthYear(end, true) : copy.present}`
+  : dated
+    ? monthYear(dated, true)
+    : '';
+const datetime = start ? isoDate(start) : dated ? isoDate(dated) : '';
+const blurb = cleanText(doc.data.description) || hugoTruncate(plainText(doc.body), 120);
+---
+
+<a href={href} class:list={['home-card', `home-card--${variant}`, 'js-reveal', { 'home-card--no-image': !image }]}>
+  {
+    image ? (
+      <div class="home-card__media">
+        <img src={image} alt="" loading="eager" />
+        <div class="home-card__overlay"></div>
+      </div>
+    ) : (
+      <div class="home-card__media home-card__media--placeholder">
+        <div class="home-card__overlay"></div>
+      </div>
+    )
+  }
+  <div class="home-card__body">
+    {when && <time class="home-card__date" datetime={datetime}>{when}</time>}
+    <h3 class="home-card__title">{doc.data.title}</h3>
+    {blurb && <p class="home-card__desc">{blurb}</p>}
+    <span class="home-card__cta">{copy.readMore} →</span>
+  </div>
+</a>

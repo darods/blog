@@ -1,0 +1,29 @@
+---
+import { renderDoc, type Doc } from '../lib/content';
+import { assetUrl } from '../lib/urls';
+
+interface Props {
+  doc: Doc;
+}
+
+const { doc } = Astro.props;
+const { Content } = await renderDoc(doc);
+const portrait = assetUrl('images/darod-2025.JPG');
+---
+
+<article class="article-page">
+  <div class="article-page__inner">
+    <h1 class="about-title">{doc.data.title}</h1>
+    <div class="about-layout">
+      <div class="about-layout__image">
+        <img src={portrait} alt={doc.data.title} loading="lazy" />
+      </div>
+      <div class="about-layout__text">
+        {doc.data.description && <p class="article-page__desc">{doc.data.description}</p>}
+        <div class="article-page__content">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

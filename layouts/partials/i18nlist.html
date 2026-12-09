@@ -1,7 +1,0 @@
-{{ if .IsTranslated }}
-  <div class="site-nav__langs">
-    {{ range .Translations }}
-      <a class="site-nav__lang" href="{{ .Permalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .Lang }}</a>
-    {{ end }}
-  </div>
-{{ end }}

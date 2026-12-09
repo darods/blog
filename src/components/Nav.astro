@@ -1,0 +1,59 @@
+---
+import type { Locale } from '../i18n';
+import { ui } from '../i18n';
+import type { MenuItem } from '../lib/content';
+import { SITE_TITLE } from '../lib/content';
+import { isCurrent, localeHref } from '../lib/urls';
+
+interface Props {
+  locale: Locale;
+  route: string;
+  menu: MenuItem[];
+  langHref?: string;
+}
+
+const { locale, route, menu, langHref } = Astro.props;
+const copy = ui[locale];
+const other = locale === 'en' ? 'es' : 'en';
+const otherHref = langHref ?? localeHref(other, route);
+---
+
+<nav class="site-nav" aria-label={copy.nav}>
+  <div class="site-nav__bar">
+    <a class="site-nav__brand" href={localeHref(locale)}>
+      <span class="site-nav__mark" aria-hidden="true"></span>
+      <span class="site-nav__brand-text">{SITE_TITLE}</span>
+    </a>
+    <button
+      type="button"
+      class="site-nav__toggle"
+      aria-expanded="false"
+      aria-controls="site-nav-panel"
+      data-label-open={copy.openMenu}
+      data-label-close={copy.closeMenu}
+      aria-label={copy.openMenu}
+    >
+      <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+      <span class="site-nav__toggle-label">{copy.menu}</span>
+    </button>
+    <div id="site-nav-panel" class="site-nav__panel">
+      <div class="site-nav__langs">
+        <a class="site-nav__lang" href={otherHref} hreflang={other} lang={other}>{other}</a>
+      </div>
+      <ul class="site-nav__list">
+        {
+          menu.map((item) => (
+            <li>
+              <a
+                class:list={['site-nav__link', { 'is-active': isCurrent(route, item.section) }]}
+                href={localeHref(locale, item.section)}
+              >
+                {item.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</nav>

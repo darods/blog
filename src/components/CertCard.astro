@@ -1,0 +1,41 @@
+---
+import type { UI } from '../i18n';
+import type { Doc } from '../lib/content';
+import { fieldDate } from '../lib/content';
+import { isoDate, monthYear } from '../lib/text';
+import { assetUrl } from '../lib/urls';
+
+interface Props {
+  doc: Doc;
+  href: string;
+  copy: UI;
+}
+
+const { doc, href, copy } = Astro.props;
+const image = assetUrl(doc.data.image);
+const dated = fieldDate(doc, 'date');
+---
+
+<a href={href} class="summary-card js-reveal">
+  {
+    image ? (
+      <div class="summary-card__media">
+        <img src={image} alt={doc.data.title} loading="lazy" />
+        <div class="summary-card__overlay"></div>
+      </div>
+    ) : (
+      <div class="summary-card__media summary-card__media--placeholder">
+        <div class="summary-card__overlay"></div>
+      </div>
+    )
+  }
+  <div class="summary-card__body">
+    <div class="summary-card__meta">
+      {doc.data.issuer && <span class="summary-card__section">{doc.data.issuer}</span>}
+      {dated && <time class="summary-card__date" datetime={isoDate(dated)}>{monthYear(dated, true)}</time>}
+    </div>
+    <h2 class="summary-card__title">{doc.data.title}</h2>
+    {doc.data.credential_id && <p class="summary-card__desc">{doc.data.credential_id}</p>}
+    <span class="summary-card__cta">{copy.readMore} &rarr;</span>
+  </div>
+</a>

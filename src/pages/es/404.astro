@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import PageCover from '../../components/PageCover.astro';
+import { menuItems } from '../../lib/content';
+
+const locale = 'es' as const;
+const menu = await menuItems(locale);
+---
+
+<Base
+  locale={locale}
+  bodyClass="bg-black white kind-404"
+  canonical="/blog/es/404.html"
+  ogTitle="404 Page not found"
+>
+  <PageCover
+    slot="header"
+    locale={locale}
+    route="404.html"
+    menu={menu}
+    title="404 Page not found"
+    langHref="/blog/404.html"
+  />
+  <article class="article-page">
+    <div class="article-page__inner">
+      <h1 class="article-page__title">This is not the page you were looking for</h1>
+    </div>
+  </article>
+  <Footer slot="footer" locale={locale} />
+</Base>

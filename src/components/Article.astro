@@ -1,0 +1,54 @@
+---
+import type { UI } from '../i18n';
+import { fieldDate, renderDoc, type Doc } from '../lib/content';
+import { fullDate, isoDate, monthYear } from '../lib/text';
+
+interface Props {
+  doc: Doc;
+  sectionTitle: string;
+  copy: UI;
+  showMeta?: boolean;
+}
+
+const { doc, sectionTitle, copy, showMeta = true } = Astro.props;
+const { Content } = await renderDoc(doc);
+const start = fieldDate(doc, 'start');
+const end = fieldDate(doc, 'end');
+const dated = fieldDate(doc, 'date');
+const when = start
+  ? `${monthYear(start)} – ${end ? monthYear(end) : copy.present}`
+  : dated
+    ? fullDate(dated)
+    : '';
+const datetime = start ? isoDate(start) : dated ? isoDate(dated) : '';
+const description = doc.data.description?.trim();
+---
+
+<article class="article-page">
+  <div class="article-page__inner">
+    {
+      showMeta && (
+        <div class="article-page__meta">
+          <span class="article-page__section">{copy.unit}</span>
+          {sectionTitle && <span class="article-page__section">{sectionTitle.toUpperCase()}</span>}
+          {when && (
+            <time class="article-page__date" datetime={datetime}>
+              {when}
+            </time>
+          )}
+        </div>
+      )
+    }
+    {
+      doc.data.omit_header_text && (
+        <>
+          <h1 class="article-page__title">{doc.data.title}</h1>
+          {description && <p class="article-page__desc">{description}</p>}
+        </>
+      )
+    }
+    <div class="article-page__content">
+      <Content />
+    </div>
+  </div>
+</article>

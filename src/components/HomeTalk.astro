@@ -1,0 +1,39 @@
+---
+import type { Doc } from '../lib/content';
+import { fieldDate } from '../lib/content';
+import { hugoTruncate, isoDate, plainText, shortMonth } from '../lib/text';
+import { assetUrl } from '../lib/urls';
+
+interface Props {
+  doc: Doc;
+  href: string;
+}
+
+const { doc, href } = Astro.props;
+const image = assetUrl(doc.data.featured_image);
+const dated = fieldDate(doc, 'date');
+const blurb = hugoTruncate(plainText(doc.body), 90);
+---
+
+<a href={href} class:list={['home-talk', 'js-reveal', { 'home-talk--has-image': Boolean(image) }]}>
+  {
+    image && (
+      <div class="home-talk__thumb">
+        <img src={image} alt="" loading="eager" />
+      </div>
+    )
+  }
+  {
+    dated && (
+      <time class="home-talk__date" datetime={isoDate(dated)}>
+        <span class="home-talk__month">{shortMonth(dated)}</span>
+        <span class="home-talk__year">{dated.y}</span>
+      </time>
+    )
+  }
+  <div class="home-talk__content">
+    <h3 class="home-talk__title">{doc.data.title}</h3>
+    {blurb && <p class="home-talk__desc">{blurb}</p>}
+  </div>
+  <span class="home-talk__arrow" aria-hidden="true">&rarr;</span>
+</a>

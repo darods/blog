@@ -1,0 +1,62 @@
+---
+import type { Locale } from '../i18n';
+import { ui } from '../i18n';
+import type { MenuItem } from '../lib/content';
+import Nav from './Nav.astro';
+
+interface Props {
+  locale: Locale;
+  route: string;
+  menu: MenuItem[];
+  title: string;
+  description?: string;
+  image?: string;
+  isHome?: boolean;
+  langHref?: string;
+}
+
+const { locale, route, menu, title, description, image, isHome = false, langHref } = Astro.props;
+const copy = ui[locale];
+const ticker = `${copy.ticker}${copy.ticker}`;
+---
+
+<header
+  class:list={['site-hero', { 'site-hero--image js-parallax': Boolean(image) }, { 'site-hero--home': isHome }]}
+  style={image ? `background-image: url('${image}')` : undefined}
+>
+  <div class="site-hero__overlay">
+    <Nav locale={locale} route={route} menu={menu} langHref={langHref} />
+    <div class:list={['site-hero__content', { 'site-hero__content--home': isHome }]}>
+      <div class="site-hero__copy">
+        {
+          isHome && (
+            <p class="spec-row spec-row--hero">
+              <span>{copy.unit}</span>
+              <span>{copy.serial}</span>
+            </p>
+          )
+        }
+        {isHome && <p class="site-hero__index" aria-hidden="true"><span>00</span></p>}
+        <h1 class="site-hero__title" data-scramble={isHome ? true : undefined}>{title}</h1>
+        {description && <p class="site-hero__desc">{description}</p>}
+      </div>
+      {
+        isHome && (
+          <pre class="boot-log" aria-label={copy.unit}>{copy.boot.map((line) => (
+            <span class="boot-log__line">{line}</span>
+          ))}</pre>
+        )
+      }
+    </div>
+  </div>
+  {
+    isHome && (
+      <div class="ticker">
+        <div class="ticker__track">
+          <p class="ticker__set">{ticker}</p>
+          <p class="ticker__set" aria-hidden="true">{ticker}</p>
+        </div>
+      </div>
+    )
+  }
+</header>

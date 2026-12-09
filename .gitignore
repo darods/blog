@@ -1,4 +1,6 @@
-public/
+dist/
+node_modules/
+.astro/
 resources/_gen/
 hugo_stats.json
 docs/
