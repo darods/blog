@@ -30,6 +30,10 @@ html {
   background: var(--bg);
 }
 
+@view-transition {
+  navigation: auto;
+}
+
 body,
 body.bg-black {
   margin: 0;
@@ -456,7 +460,7 @@ h1, h2, h3, h4, h5, h6 {
   max-width: min(18ch, 100%);
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(2.6rem, 7vw, 5.4rem);
+  font-size: clamp(3.4rem, 9vw, 7.2rem);
   letter-spacing: 0.03em;
   text-transform: uppercase;
   line-height: 0.92;
@@ -535,8 +539,23 @@ h1, h2, h3, h4, h5, h6 {
 
 .section-list {
   background: transparent;
-  min-height: 50vh;
 }
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.spec-row span:last-child { color: var(--accent); }
 
 .section-list__inner {
   max-width: 80rem;
@@ -1009,19 +1028,20 @@ h1, h2, h3, h4, h5, h6 {
 
 .about-layout__image img { display: block; width: 100%; height: auto; }
 
-/* Entrance. Hidden only after JS opts in, and only until revealed. */
+/* Reveal only shifts. Content stays readable with or without JS. */
 .js-reveal { opacity: 1; transform: none; }
 
-html.motion .js-reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--stagger, 0) * 55ms);
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal {
+    animation: reveal-settle 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 18%;
+  }
 }
 
-html.motion .js-reveal.is-visible {
-  opacity: 1;
-  transform: none;
+@keyframes reveal-settle {
+  from { transform: translateY(14px); }
+  to { transform: none; }
 }
 
 .js-reveal:nth-child(1) { --stagger: 0; }
@@ -1042,11 +1062,11 @@ html.motion .js-reveal.is-visible {
     transition: none !important;
   }
 
-  html.motion .js-reveal,
-  html.motion .js-reveal.is-visible {
-    opacity: 1 !important;
-    transform: none !important;
-  }
+  .js-reveal { opacity: 1 !important; transform: none !important; animation: none !important; }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
 
   .summary-card:hover,
   .home-card:hover { transform: none; }

@@ -1,20 +1,103 @@
-<!doctype html><html lang=es><head><title>Visor de Datos Satelitales | Daniel Rodríguez</title><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=color-scheme content="dark"><meta name=theme-color content="#09090b"><meta name=generator content="Hugo 0.164.0"><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap"><meta name=ROBOTS content="NOINDEX, NOFOLLOW"><link href=/blog/dist/css/app.1cb140d8ba31d5b2f1114537dd04802a.css rel=stylesheet><link rel=stylesheet href="/blog/css/custom.css?v=2026.12"><link rel=stylesheet href="/blog/css/home.css?v=2026.12"><meta property="og:url" content="https://darods.github.io/blog/es/post/gui-cansat-rockets/"><meta property="og:site_name" content="Daniel Rodríguez"><meta property="og:title" content="Visor de Datos Satelitales"><meta property="og:description" content="Interfaz gráfica para la visualización de datos enviados en tiempo real por computadoras de vuelo de picosatelites o cohetes modelo."><meta property="og:locale" content="es"><meta property="og:type" content="article"><meta property="article:section" content="post"><meta property="article:published_time" content="2020-03-08T10:58:08-04:00"><meta property="article:modified_time" content="2020-03-08T10:58:08-04:00"><meta itemprop=name content="Visor de Datos Satelitales"><meta itemprop=description content="Interfaz gráfica para la visualización de datos enviados en tiempo real por computadoras de vuelo de picosatelites o cohetes modelo."><meta itemprop=datePublished content="2020-03-08T10:58:08-04:00"><meta itemprop=dateModified content="2020-03-08T10:58:08-04:00"><meta itemprop=wordCount content="625"><meta name=twitter:card content="summary"><meta name=twitter:title content="Visor de Datos Satelitales"><meta name=twitter:description content="Interfaz gráfica para la visualización de datos enviados en tiempo real por computadoras de vuelo de picosatelites o cohetes modelo."></head><body class="bg-black white kind-page section-post"><a class=skip-link href=#content>Saltar al contenido</a><div class=hud-corners aria-hidden=true><i></i><i></i><i></i><i></i></div><header class="page-cover page-cover--image js-parallax" style=background-image:url(https://darods.github.io/blog/images/gui-cansat-cohete.png)><div class=page-cover__overlay><nav class=site-nav aria-label=Principal><div class=site-nav__bar><a class=site-nav__brand href=https://darods.github.io/blog/es/><span class=site-nav__mark aria-hidden=true></span>
-<span class=site-nav__brand-text>Daniel Rodríguez</span>
-</a><button type=button class=site-nav__toggle aria-expanded=false aria-controls=site-nav-panel data-label-open="Abrir menú" data-label-close="Cerrar menú" aria-label="Abrir menú">
-<span class=site-nav__toggle-icon aria-hidden=true></span>
-<span class=site-nav__toggle-label>Menú</span></button><div id=site-nav-panel class=site-nav__panel><div class=site-nav__langs><a class=site-nav__lang href=https://darods.github.io/blog/post/gui-cansat-rockets/ hreflang=en lang=en>en</a></div><ul class=site-nav__list><li><a class=site-nav__link href=/blog/es/certifications/>Certificaciones</a></li><li><a class=site-nav__link href=/blog/es/talks/>Charlas</a></li><li><a class=site-nav__link href=/blog/es/experience/>Experiencias</a></li><li><a class="site-nav__link is-active" href=/blog/es/post/>Proyectos</a></li><li><a class=site-nav__link href=/blog/es/about/>Sobre mí</a></li></ul></div></div></nav><div class=page-cover__content><h1 class=page-cover__title>Visor de Datos Satelitales</h1><p class=page-cover__desc>Interfaz gráfica para la visualización de datos enviados en tiempo real por computadoras de vuelo de picosatelites o cohetes modelo.</p></div></div></header><main id=content role=main><article class=article-page><div class=article-page__inner><div class=article-page__meta><span class=article-page__section>PROYECTOS</span>
-<time class=article-page__date datetime=2020-03-08>March 8, 2020</time></div><div class=article-page__content><p><a href=https://github.com/el-NASA/CanSat-Ground-station>Haz clic aquí para ver el repositorio</a></p><h1 id=gui-estación-terrestre-para-cansat-u-obcs>GUI Estación terrestre para CanSat u OBC&rsquo;s</h1><p>Código de una GUI para una estación terrestre para CanSats y/o OBCs donde se muestran los datos de diferentes sensores en tiempo real. <strong>No se necesitan sensores para probarlo</strong>.</p><p><img src=https://i.imgur.com/zDY3DnY.gif alt=imagen></p><h2 id=tabla-de-contenidos>Tabla de contenidos</h2><ul><li><a href=/blog/es/post/gui-cansat-rockets/#apoyo>Apoyo</a></li><li><a href=/blog/es/post/gui-cansat-rockets/#informacion-general>Información general</a></li><li><a href=/blog/es/post/gui-cansat-rockets/#librerias>Liberias</a></li><li><a href=/blog/es/post/gui-cansat-rockets/#configuracion-linux>Configuración Linux</a></li><li><a href=/blog/es/post/gui-cansat-rockets/#configuracion-windows>Configuración Windows</a></li><li><a href=/blog/es/post/gui-cansat-rockets/#como-funciona>¿Cómo funciona?</a></li><li><a href=/blog/es/post/gui-cansat-rockets/#fuentes>Fuentes</a></li><li><a href=/blog/es/post/gui-cansat-rockets/#licencia>Licencia</a></li></ul><hr><h2 id=apoyo>Apoyo</h2><p>Si usaste este proyecto o aprendiste algo, por favor compartelo o dale una estrella en github para seguir haciendo proyectos de código abierto.</p><hr><h2 id=informacion-general>Informacion general</h2><p>El propósito de este proyecto es hacer una GUI en la que los datos transmitidos por un OBC (ordenador de a bordo) o un CanSat sean comprensibles a primera vista a través de una cadena de texto en un puerto serie.</p><p>Este proyecto está fuertemente relacionado con
-otro proyecto de <a href=https://github.com/el-NASA/POA>ciencia de cohetes y CanSat</a>. <strong>Está todavía en desarrollo.</strong></p><h3 id=bugs>Bugs</h3><ul><li><p>La mayoría de las veces los elementos de texto desaparecen, los invito a resolver esto.</p></li><li><p>A veces no puede convertir el primer valor de la lista a int, pero se resuelve solo al volver a ejecutarlo.</p></li><li><p>el gráfico de velocidad está en desarrollo, crece hasta el infinito.</p></li></ul><hr><h2 id=librerias>Librerias</h2><p>El proyecto se crea con:</p><ul><li>numpy==1.18.2</li><li>PyQt5==5.14.2</li><li>PyQt5-sip==12.7.2</li><li>pyqtgraph==0.10.0</li><li>pyserial==3.4</li></ul><hr><h2 id=configuracion-linux>Configuracion Linux</h2><p>Para poder ejecutarlo tienes que abrir la terminal en la carpeta y escribir:</p><pre tabindex=0><code>$ virtualenv env
-$ fuente env/bin/activate
-$ pip3 install -r requiments.txt
-$ python3 main.py
-</code></pre><p>Si no tienes la electrónica aun puedes probarla! Cuando la terminal te pide que escribas un puerto serie, escribe cualquier cosa y funcionará, graficará datos aleatorios. (pero el error de texto permanece ;v).</p><hr><h2 id=configuracion-windows>Configuracion Windows</h2><p>Abre CMD o PowerShell en la dirección de la carpeta y escribe los siguientes comandos:</p><pre tabindex=0><code>&gt; virutalenv env
-&gt; \env\Scripts\activate.bat
-&gt; pip install -r requeriments.txt
-&gt; python main.py
-</code></pre><h2 id=como-funciona>¿Como funciona?</h2><h3 id=cómo-toma-las-muestras>¿Cómo toma las muestras?</h3><p>Cada 500 ms toma una muestra, este número proviene de la tasa de datos que tiene el Arduino, <strong>si no tiene el Arduino y los sensores, la GUI aún funciona, grafica datos aleatorios</strong>. El bucle es:</p><pre tabindex=0><code>timer = pg.QtCore.QTimer()
-timer.timeout.connect(update)
-timer.start(500)
-</code></pre><h3 id=que-valores-usa>Que valores usa?</h3><p>La función <code>update()</code> actualiza los gráficos y el texto de la interfaz. Lo primero que hace es obtener una lista de la información a ser actualizada, esta lista es anotada como un <code>value_chain</code>.</p><p>Luego, dentro de <code>update</code> se ejecutan los métodos <em>update</em> específicos para cada elemento que depende de esta lista.</p><p>Los valores que recibe son:
-0. Tiempo de registro</p><ol><li>Altura relativa</li><li>Está en caída libre (0 o 1)</li><li>Temperatura</li><li>Presión atmosférica</li><li>Pitch</li><li>Rueda</li><li>Yaw</li><li>Aceleración en X</li><li>Aceleración del eje Y</li><li>Aceleración Z</li></ol><h3 id=cómo-almacena-la-información>¿Cómo almacena la información?</h3><p>Pulsando el botón <strong>Start storage</strong> llama a una función de la clase <strong>data_base</strong> que cambia un estado que determina si el método <code>guardar</code> escribe la información en la lista. Lo mismo ocurre con el botón <strong>Stop storage</strong>.</p><p>En este archivo la lista llamada <code>value_chain</code> se almacena en el mismo orden añadiendo al final la fecha que se registra en el ordenador.</p><hr><h2 id=fuentes>Fuentes</h2><p>&ldquo;Si he visto más lejos que otros, es por estar parado sobre los hombros de gigantes.&rdquo; - Newton burlándose de la espalda de Hooke.</p><ul><li>Hrisko, J. (2018). <a href=https://bit.ly/2wQvByM>Python Datalogger - Usando pySerial para leer la salida de datos en serie de Arduino.</a></li><li>Sepúlveda, S. Reyes, P. Weinstein, A. (2015). <a href=https://bit.ly/2XIRzyw>Visualización de señales fisiológicas en tiempo real</a>. doi: 10.25080/Majora-7b98e3ed-01c</li><li>Golubev, P. (2018). <a href=https://bit.ly/2VeXSIv>Ejecutar pyqtgraph en tiempo real en PlotWidget GUI.</a></li><li>Pythonspot.(n.d.). <a href=https://pythonspot.com/pyqt5/>PyQt5.</a></li><li><a href=https://bit.ly/3amndEZ>Sr. Tom</a>. (2016). <a href=https://bit.ly/3acX3nP>Calcular la velocidad en el acelerómetro</a>.</li><li>Selfert, K. Camacho, O. (2007). <a href=https://bit.ly/2REEH8X>Implementar algoritmos de posicionamiento usando acelerómetros</a>. Freescale Semiconductor.</li><li>Muchas otras personas frías en el desbordamiento de la pila.</li></ul><hr><h1 id=licencia>Licencia</h1><p>Es <a href=https://github.com/el-NASA/Estacion-Terrena/blob/master/LICENSE>MIT</a> &lt;3. (por ahora)</p><p>Desarrollado por Daniel Alejandro Rodríguez Suárez, líder del semillero de investigación ATL, vinculado al grupo de investigación LIDER de la Universidad Distrital.</p></div></div></article></main><footer class=site-footer role=contentinfo><div class=site-footer__inner><a class=site-footer__copy href=https://darods.github.io/blog/es/>&copy; Daniel Rodríguez 2026</a><div class=site-footer__links><a href=https://github.com/darods target=_blank rel=noopener>GitHub</a>
-<a href=https://www.linkedin.com/in/darods/ target=_blank rel=noopener>LinkedIn</a></div></div></footer><script src=/blog/dist/js/app.3fc0f988d21662902933.js></script><script src=/blog/js/site.js></script></body></html>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#09090b"><title>Visor de Datos Satelitales | Daniel Rodríguez</title><link rel="canonical" href="https://darods.github.io/blog/es/post/gui-cansat-rockets/"><meta name="description" content="Interfaz gráfica para la visualización de datos enviados en tiempo real por computadoras de vuelo de picosatelites o cohetes modelo."><meta name="robots" content="INDEX, FOLLOW"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap"><link rel="stylesheet" href="/blog/css/custom.css?v=2026.12.2"><link rel="stylesheet" href="/blog/css/home.css?v=2026.12.2"><meta property="og:url" content="https://darods.github.io/blog/es/post/gui-cansat-rockets/"><meta property="og:site_name" content="Daniel Rodríguez"><meta property="og:title" content="Visor de Datos Satelitales"><meta property="og:description" content="Interfaz gráfica para la visualización de datos enviados en tiempo real por computadoras de vuelo de picosatelites o cohetes modelo."><meta property="og:locale" content="es"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Visor de Datos Satelitales"><meta name="twitter:description" content="Interfaz gráfica para la visualización de datos enviados en tiempo real por computadoras de vuelo de picosatelites o cohetes modelo."></head><body class="bg-black white kind-page section-post"><a class="skip-link" href="#content">Saltar al contenido</a><div class="hud-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div><header class="page-cover page-cover--image js-parallax" style="background-image: url('/blog/images/gui-cansat-cohete.png')"><div class="page-cover__overlay"><nav class="site-nav" aria-label="Principal"><div class="site-nav__bar"><a class="site-nav__brand" href="/blog/es/"><span class="site-nav__mark" aria-hidden="true"></span><span class="site-nav__brand-text">Daniel Rodríguez</span></a><button type="button" class="site-nav__toggle" aria-expanded="false" aria-controls="site-nav-panel" data-label-open="Abrir menú" data-label-close="Cerrar menú" aria-label="Abrir menú"><span class="site-nav__toggle-icon" aria-hidden="true"></span><span class="site-nav__toggle-label">Menú</span></button><div id="site-nav-panel" class="site-nav__panel"><div class="site-nav__langs"><a class="site-nav__lang" href="/blog/post/gui-cansat-rockets/" hreflang="en" lang="en">en</a></div><ul class="site-nav__list"><li><a class="site-nav__link" href="/blog/es/certifications/">Certificaciones</a></li><li><a class="site-nav__link" href="/blog/es/talks/">Charlas</a></li><li><a class="site-nav__link" href="/blog/es/experience/">Experiencias</a></li><li><a class="site-nav__link is-active" href="/blog/es/post/">Proyectos</a></li><li><a class="site-nav__link" href="/blog/es/about/">Sobre mí</a></li></ul></div></div></nav><div class="page-cover__content"><h1 class="page-cover__title">Visor de Datos Satelitales</h1><p class="page-cover__desc">Interfaz gráfica para la visualización de datos enviados en tiempo real por computadoras de vuelo de picosatelites o cohetes modelo.</p></div></div></header><main id="content" role="main"><article class="article-page"><div class="article-page__inner"><div class="article-page__meta"><span class="article-page__section">UNIDAD 07 / REV C</span><span class="article-page__section">PROYECTOS</span><time class="article-page__date" datetime="2020-03-08">March 8, 2020</time></div><div class="article-page__content"><p><a href="https://github.com/el-NASA/CanSat-Ground-station">Haz clic aquí para ver el repositorio</a></p>
+<h1 id="gui-estación-terrestre-para-cansat-u-obcs">GUI Estación terrestre para CanSat u OBC’s</h1>
+<p>Código de una GUI para una estación terrestre para CanSats y/o OBCs donde se muestran los datos de diferentes sensores en tiempo real. <strong>No se necesitan sensores para probarlo</strong>.</p>
+<p><img src="https://i.imgur.com/zDY3DnY.gif" alt="imagen"></p>
+<h2 id="tabla-de-contenidos">Tabla de contenidos</h2>
+<ul>
+<li><a href="#apoyo">Apoyo</a></li>
+<li><a href="#informacion-general">Información general</a></li>
+<li><a href="#librerias">Liberias</a></li>
+<li><a href="#configuracion-linux">Configuración Linux</a></li>
+<li><a href="#configuracion-windows">Configuración Windows</a></li>
+<li><a href="#como-funciona">¿Cómo funciona?</a></li>
+<li><a href="#fuentes">Fuentes</a></li>
+<li><a href="#licencia">Licencia</a></li>
+</ul>
+<hr>
+<h2 id="apoyo">Apoyo</h2>
+<p>Si usaste este proyecto o aprendiste algo, por favor compartelo o dale una estrella en github para seguir haciendo proyectos de código abierto.</p>
+<hr>
+<h2 id="informacion-general">Informacion general</h2>
+<p>El propósito de este proyecto es hacer una GUI en la que los datos transmitidos por un OBC (ordenador de a bordo) o un CanSat sean comprensibles a primera vista a través de una cadena de texto en un puerto serie.</p>
+<p>Este proyecto está fuertemente relacionado con
+otro proyecto de <a href="https://github.com/el-NASA/POA">ciencia de cohetes y CanSat</a>. <strong>Está todavía en desarrollo.</strong></p>
+<h3 id="bugs">Bugs</h3>
+<ul>
+<li>
+<p>La mayoría de las veces los elementos de texto desaparecen, los invito a resolver esto.</p>
+</li>
+<li>
+<p>A veces no puede convertir el primer valor de la lista a int, pero se resuelve solo al volver a ejecutarlo.</p>
+</li>
+<li>
+<p>el gráfico de velocidad está en desarrollo, crece hasta el infinito.</p>
+</li>
+</ul>
+<hr>
+<h2 id="librerias">Librerias</h2>
+<p>El proyecto se crea con:</p>
+<ul>
+<li>numpy==1.18.2</li>
+<li>PyQt5==5.14.2</li>
+<li>PyQt5-sip==12.7.2</li>
+<li>pyqtgraph==0.10.0</li>
+<li>pyserial==3.4</li>
+</ul>
+<hr>
+<h2 id="configuracion-linux">Configuracion Linux</h2>
+<p>Para poder ejecutarlo tienes que abrir la terminal en la carpeta y escribir:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>$ virtualenv env</span></span>
+<span class="line"><span>$ fuente env/bin/activate</span></span>
+<span class="line"><span>$ pip3 install -r requiments.txt</span></span>
+<span class="line"><span>$ python3 main.py</span></span></code></pre>
+<p>Si no tienes la electrónica aun puedes probarla! Cuando la terminal te pide que escribas un puerto serie, escribe cualquier cosa y funcionará, graficará datos aleatorios. (pero el error de texto permanece ;v).</p>
+<hr>
+<h2 id="configuracion-windows">Configuracion Windows</h2>
+<p>Abre CMD o PowerShell en la dirección de la carpeta y escribe los siguientes comandos:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>&gt; virutalenv env</span></span>
+<span class="line"><span>&gt; \env\Scripts\activate.bat</span></span>
+<span class="line"><span>&gt; pip install -r requeriments.txt</span></span>
+<span class="line"><span>&gt; python main.py</span></span></code></pre>
+<h2 id="como-funciona">¿Como funciona?</h2>
+<h3 id="cómo-toma-las-muestras">¿Cómo toma las muestras?</h3>
+<p>Cada 500 ms toma una muestra, este número proviene de la tasa de datos que tiene el Arduino, <strong>si no tiene el Arduino y los sensores, la GUI aún funciona, grafica datos aleatorios</strong>. El bucle es:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>timer = pg.QtCore.QTimer()</span></span>
+<span class="line"><span>timer.timeout.connect(update)</span></span>
+<span class="line"><span>timer.start(500)</span></span></code></pre>
+<h3 id="que-valores-usa">Que valores usa?</h3>
+<p>La función <code>update()</code> actualiza los gráficos y el texto de la interfaz. Lo primero que hace es obtener una lista de la información a ser actualizada, esta lista es anotada como un <code>value_chain</code>.</p>
+<p>Luego, dentro de <code>update</code> se ejecutan los métodos <em>update</em> específicos para cada elemento que depende de esta lista.</p>
+<p>Los valores que recibe son:
+0. Tiempo de registro</p>
+<ol>
+<li>Altura relativa</li>
+<li>Está en caída libre (0 o 1)</li>
+<li>Temperatura</li>
+<li>Presión atmosférica</li>
+<li>Pitch</li>
+<li>Rueda</li>
+<li>Yaw</li>
+<li>Aceleración en X</li>
+<li>Aceleración del eje Y</li>
+<li>Aceleración Z</li>
+</ol>
+<h3 id="cómo-almacena-la-información">¿Cómo almacena la información?</h3>
+<p>Pulsando el botón <strong>Start storage</strong> llama a una función de la clase <strong>data_base</strong> que cambia un estado que determina si el método <code>guardar</code> escribe la información en la lista. Lo mismo ocurre con el botón <strong>Stop storage</strong>.</p>
+<p>En este archivo la lista llamada <code>value_chain</code> se almacena en el mismo orden añadiendo al final la fecha que se registra en el ordenador.</p>
+<hr>
+<h2 id="fuentes">Fuentes</h2>
+<p>“Si he visto más lejos que otros, es por estar parado sobre los hombros de gigantes.” - Newton burlándose de la espalda de Hooke.</p>
+<ul>
+<li>Hrisko, J. (2018). <a href="https://bit.ly/2wQvByM">Python Datalogger - Usando pySerial para leer la salida de datos en serie de Arduino.</a></li>
+<li>Sepúlveda, S. Reyes, P. Weinstein, A. (2015). <a href="https://bit.ly/2XIRzyw">Visualización de señales fisiológicas en tiempo real</a>. doi: 10.25080/Majora-7b98e3ed-01c</li>
+<li>Golubev, P. (2018). <a href="https://bit.ly/2VeXSIv">Ejecutar pyqtgraph en tiempo real en PlotWidget GUI.</a></li>
+<li>Pythonspot.(n.d.). <a href="https://pythonspot.com/pyqt5/">PyQt5.</a></li>
+<li><a href="https://bit.ly/3amndEZ">Sr. Tom</a>. (2016). <a href="https://bit.ly/3acX3nP">Calcular la velocidad en el acelerómetro</a>.</li>
+<li>Selfert, K. Camacho, O. (2007). <a href="https://bit.ly/2REEH8X">Implementar algoritmos de posicionamiento usando acelerómetros</a>. Freescale Semiconductor.</li>
+<li>Muchas otras personas frías en el desbordamiento de la pila.</li>
+</ul>
+<hr>
+<h1 id="licencia">Licencia</h1>
+<p>Es <a href="https://github.com/el-NASA/Estacion-Terrena/blob/master/LICENSE">MIT</a> &lt;3. (por ahora)</p>
+<p>Desarrollado por Daniel Alejandro Rodríguez Suárez, líder del semillero de investigación ATL, vinculado al grupo de investigación LIDER de la Universidad Distrital.</p>
+</div></div></article></main><footer class="site-footer" role="contentinfo"><div class="site-footer__inner"><p class="site-footer__plate">UNIDAD 07 / REV C · SN-DR-2026 · EOF 2026</p><a class="site-footer__copy" href="/blog/es/">&copy; Daniel Rodríguez 2026</a><div class="site-footer__links"><a href="https://github.com/darods" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/darods/" target="_blank" rel="noopener">LinkedIn</a></div></div></footer><script src="/blog/js/site.js"></script></body></html>
