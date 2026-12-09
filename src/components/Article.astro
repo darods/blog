@@ -29,6 +29,7 @@ const description = doc.data.description?.trim();
     {
       showMeta && (
         <div class="article-page__meta">
+          <span class="article-page__section">{copy.unit}</span>
           {sectionTitle && <span class="article-page__section">{sectionTitle.toUpperCase()}</span>}
           {when && (
             <time class="article-page__date" datetime={datetime}>

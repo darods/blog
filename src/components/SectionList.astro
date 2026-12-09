@@ -21,6 +21,10 @@ const Content = rendered?.Content;
 
 <section class="section-list">
   <div class="section-list__inner">
+    <p class="spec-row">
+      <span>SEC / {section}</span>
+      <span>{copy.unit}</span>
+    </p>
     {Content && <div class="section-list__intro"><Content /></div>}
     <div class="section-list__grid">
       {

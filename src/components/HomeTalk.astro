@@ -19,7 +19,7 @@ const blurb = hugoTruncate(plainText(doc.body), 90);
   {
     image && (
       <div class="home-talk__thumb">
-        <img src={image} alt="" loading="lazy" />
+        <img src={image} alt="" loading="eager" />
       </div>
     )
   }

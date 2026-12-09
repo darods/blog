@@ -30,7 +30,7 @@ const blurb = cleanText(doc.data.description) || hugoTruncate(plainText(doc.body
   {
     image ? (
       <div class="home-card__media">
-        <img src={image} alt="" loading="lazy" />
+        <img src={image} alt="" loading="eager" />
         <div class="home-card__overlay"></div>
       </div>
     ) : (

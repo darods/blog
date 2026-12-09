@@ -5,16 +5,23 @@ interface Props {
   title: string;
   href: string;
   allLabel: string;
+  unit?: string;
 }
 
-const { index, label, title, href, allLabel } = Astro.props;
+const { index, label, title, href, allLabel, unit } = Astro.props;
 ---
 
-<header class="home-section-header js-reveal">
+<header class="home-section-header">
+  {unit && (
+    <p class="spec-row">
+      <span>SEC {index}</span>
+      <span>{unit}</span>
+    </p>
+  )}
   <div class="home-section-header__text">
     <span class="home-section-header__index">{index}</span>
     <span class="home-section-header__label">{label}</span>
-    <h2 class="home-section-header__title">{title}</h2>
+    <h2 class="home-section-header__title" data-scramble>{title}</h2>
   </div>
   <a href={href} class="home-section-header__link">
     {allLabel}

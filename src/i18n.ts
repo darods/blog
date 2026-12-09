@@ -27,6 +27,17 @@ export const ui = {
     message: 'Message',
     send: 'Send',
     credential: 'Credential ID:',
+    unit: 'UNIT 07 / REV C',
+    serial: 'SN-DR-2026',
+    caution: 'CAUTION',
+    cautionNote: 'LIVE SERVICE RECORD',
+    boot: [
+      'DARODS//SRE     UNIT 07 / REV C',
+      'BOOT .......... AZURE  K8S  OTEL',
+      'GRID  4.7110 N    74.0721 W',
+      'STATUS  NOMINAL     LINK  OK',
+    ],
+    ticker: 'STATUS NOMINAL  ·  SRE ON WATCH  ·  AZURE · KUBERNETES · TERRAFORM  ·  73 FROM THE SHELL  ·  ',
   },
   es: {
     skip: 'Saltar al contenido',
@@ -54,6 +65,17 @@ export const ui = {
     message: 'Mensaje',
     send: 'Enviar',
     credential: 'ID de credencial:',
+    unit: 'UNIDAD 07 / REV C',
+    serial: 'SN-DR-2026',
+    caution: 'PRECAUCIÓN',
+    cautionNote: 'REGISTRO DE SERVICIO ACTIVO',
+    boot: [
+      'DARODS//SRE     UNIDAD 07 / REV C',
+      'ARRANQUE ....... AZURE  K8S  OTEL',
+      'RETÍCULA  4.7110 N   74.0721 O',
+      'ESTADO  NOMINAL      ENLACE OK',
+    ],
+    ticker: 'ESTADO NOMINAL  ·  SRE EN GUARDIA  ·  AZURE · KUBERNETES · TERRAFORM  ·  73 DESDE EL SHELL  ·  ',
   },
 } as const;
 

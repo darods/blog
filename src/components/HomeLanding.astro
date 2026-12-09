@@ -33,14 +33,14 @@ const rendered = visible ? await renderDoc(home) : null;
 const Content = rendered?.Content;
 
 const stats = [
-  { value: String(experience.length), label: copy.roles },
-  { value: '6', label: copy.years },
-  { value: String(projects.length), label: copy.projectsStat },
-  { value: String(talks.length), label: copy.talksStat },
-  { value: 'Python, Bash, C++, Go, MATLAB', label: copy.languages, skills: true },
-  { value: 'AWS, Azure, Linux, Docker, Kubernetes, Terraform, Ansible', label: copy.cloud, skills: true },
-  { value: 'GitHub Actions, PowerShell, GitHub Copilot, opencode', label: copy.automation, skills: true },
-  { value: 'WordPress, Fusion 360, Eagle, RTL-SDR, GNU Radio', label: copy.maker, skills: true },
+  { value: String(experience.length), label: copy.roles, count: true },
+  { value: '6', label: copy.years, count: true },
+  { value: String(projects.length), label: copy.projectsStat, count: true },
+  { value: String(talks.length), label: copy.talksStat, count: true },
+  { value: 'Python, Bash, C++, Go, MATLAB', label: copy.languages, count: false },
+  { value: 'AWS, Azure, Linux, Docker, Kubernetes, Terraform, Ansible', label: copy.cloud, count: false },
+  { value: 'GitHub Actions, PowerShell, GitHub Copilot, opencode', label: copy.automation, count: false },
+  { value: 'WordPress, Fusion 360, Eagle, RTL-SDR, GNU Radio', label: copy.maker, count: false },
 ];
 ---
 
@@ -50,78 +50,89 @@ const stats = [
       <div class="home-intro__inner"><Content /></div>
     </section>
   )}
+
   <section class="home-stats" aria-label="Overview">
     <div class="home-stats__inner">
       {
-        stats.map((stat) => (
-          <div class="home-stat js-reveal">
-            <span class:list={['home-stat__value', { 'home-stat__value--skills': stat.skills }]}>{stat.value}</span>
+        stats.map((stat, index) => (
+          <div class="home-stat">
+            <span class="home-stat__plate">0{index + 1}</span>
+            <span
+              class:list={['home-stat__value', { 'home-stat__value--skills': !stat.count }]}
+              data-count={stat.count ? stat.value : undefined}
+            >
+              {stat.value}
+            </span>
             <span class="home-stat__label">{stat.label}</span>
           </div>
         ))
       }
     </div>
   </section>
-  <section class="home-showcase">
-    <div class="home-showcase__grid">
-      <div class="home-col home-col--experience">
-        <HomeSectionHeader
-          index="01"
-          label={copy.career}
-          title={experiencePage.data.title}
-          href={localeHref(locale, 'experience')}
-          allLabel={copy.all(experiencePage.data.title)}
-        />
-        <div class="home-timeline">
-          {
-            experience.slice(0, HOME_LIMITS.experience).map((doc) => (
-              <HomeCard
-                doc={doc}
-                href={localeHref(locale, `experience/${entrySlug(doc.id)}`)}
-                variant="experience"
-                copy={copy}
-              />
-            ))
-          }
-        </div>
-      </div>
-      <div class="home-col home-col--projects">
-        <HomeSectionHeader
-          index="02"
-          label={copy.selected}
-          title={projectsPage.data.title}
-          href={localeHref(locale, 'post')}
-          allLabel={copy.all(projectsPage.data.title)}
-        />
-        <div class="home-cards-grid">
-          {
-            projects.slice(0, HOME_LIMITS.projects).map((doc) => (
-              <HomeCard
-                doc={doc}
-                href={localeHref(locale, `post/${entrySlug(doc.id)}`)}
-                variant="project"
-                copy={copy}
-              />
-            ))
-          }
-        </div>
-      </div>
-      <div class="home-col home-col--talks">
-        <HomeSectionHeader
-          index="03"
-          label={copy.speaking}
-          title={talksPage.data.title}
-          href={localeHref(locale, 'talks')}
-          allLabel={copy.all(talksPage.data.title)}
-        />
-        <div class="home-talks-list">
-          {
-            talks.slice(0, HOME_LIMITS.talks).map((doc) => (
-              <HomeTalk doc={doc} href={localeHref(locale, `talks/${entrySlug(doc.id)}`)} />
-            ))
-          }
-        </div>
-      </div>
+
+  <section class="home-band">
+    <HomeSectionHeader
+      index="01"
+      label={copy.career}
+      title={experiencePage.data.title}
+      href={localeHref(locale, 'experience')}
+      allLabel={copy.all(experiencePage.data.title)}
+      unit={copy.unit}
+    />
+    <div class="home-exp-grid">
+      {
+        experience.slice(0, HOME_LIMITS.experience).map((doc) => (
+          <HomeCard
+            doc={doc}
+            href={localeHref(locale, `experience/${entrySlug(doc.id)}`)}
+            variant="experience"
+            copy={copy}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <p class="caution"><span>{copy.caution}</span> {copy.cautionNote}</p>
+
+  <section class="home-band">
+    <HomeSectionHeader
+      index="02"
+      label={copy.selected}
+      title={projectsPage.data.title}
+      href={localeHref(locale, 'post')}
+      allLabel={copy.all(projectsPage.data.title)}
+      unit={copy.serial}
+    />
+    <div class="home-bento">
+      {
+        projects.slice(0, HOME_LIMITS.projects).map((doc) => (
+          <HomeCard
+            doc={doc}
+            href={localeHref(locale, `post/${entrySlug(doc.id)}`)}
+            variant="project"
+            copy={copy}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="home-band">
+    <HomeSectionHeader
+      index="03"
+      label={copy.speaking}
+      title={talksPage.data.title}
+      href={localeHref(locale, 'talks')}
+      allLabel={copy.all(talksPage.data.title)}
+      unit={copy.unit}
+    />
+    <div class="home-talks-grid">
+      {
+        talks.slice(0, HOME_LIMITS.talks).map((doc) => (
+          <HomeTalk doc={doc} href={localeHref(locale, `talks/${entrySlug(doc.id)}`)} />
+        ))
+      }
     </div>
   </section>
 </div>
