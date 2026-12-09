@@ -1,9 +1,0 @@
-{{- $raw := . | default "" -}}
-{{- $u := urls.Parse $raw -}}
-{{- if or $u.IsAbs (hasPrefix $raw "//") (hasPrefix $raw "data:") -}}
-	{{- $u.String -}}
-{{- else -}}
-	{{- $path := strings.TrimPrefix "/" $u.Path -}}
-	{{- $abs := $path | absURL -}}
-	{{- with $u.RawQuery }}{{ printf "%s?%s" $abs . }}{{ else }}{{ $abs }}{{ end -}}
-{{- end -}}

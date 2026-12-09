@@ -1,0 +1,127 @@
+---
+import type { Locale, UI } from '../i18n';
+import {
+  entrySlug,
+  HOME_LIMITS,
+  pageDoc,
+  renderDoc,
+  sectionDocs,
+  type Doc,
+} from '../lib/content';
+import { localeHref } from '../lib/urls';
+import HomeCard from './HomeCard.astro';
+import HomeSectionHeader from './HomeSectionHeader.astro';
+import HomeTalk from './HomeTalk.astro';
+
+interface Props {
+  locale: Locale;
+  home: Doc;
+  copy: UI;
+}
+
+const { locale, home, copy } = Astro.props;
+const [experiencePage, projectsPage, talksPage, experience, projects, talks] = await Promise.all([
+  pageDoc(locale, `${locale}/experience/_index`),
+  pageDoc(locale, `${locale}/post/_index`),
+  pageDoc(locale, `${locale}/talks/_index`),
+  sectionDocs(locale, 'experience'),
+  sectionDocs(locale, 'post'),
+  sectionDocs(locale, 'talks'),
+]);
+const visible = (home.body ?? '').replace(/^import\s.+;?\s*$/gm, '').trim().length > 0;
+const rendered = visible ? await renderDoc(home) : null;
+const Content = rendered?.Content;
+
+const stats = [
+  { value: String(experience.length), label: copy.roles },
+  { value: '6', label: copy.years },
+  { value: String(projects.length), label: copy.projectsStat },
+  { value: String(talks.length), label: copy.talksStat },
+  { value: 'Python, Bash, C++, Go, MATLAB', label: copy.languages, skills: true },
+  { value: 'AWS, Azure, Linux, Docker, Kubernetes, Terraform, Ansible', label: copy.cloud, skills: true },
+  { value: 'GitHub Actions, PowerShell, GitHub Copilot, opencode', label: copy.automation, skills: true },
+  { value: 'WordPress, Fusion 360, Eagle, RTL-SDR, GNU Radio', label: copy.maker, skills: true },
+];
+---
+
+<div class="home-landing">
+  {Content && (
+    <section class="home-intro">
+      <div class="home-intro__inner"><Content /></div>
+    </section>
+  )}
+  <section class="home-stats" aria-label="Overview">
+    <div class="home-stats__inner">
+      {
+        stats.map((stat) => (
+          <div class="home-stat js-reveal">
+            <span class:list={['home-stat__value', { 'home-stat__value--skills': stat.skills }]}>{stat.value}</span>
+            <span class="home-stat__label">{stat.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  <section class="home-showcase">
+    <div class="home-showcase__grid">
+      <div class="home-col home-col--experience">
+        <HomeSectionHeader
+          index="01"
+          label={copy.career}
+          title={experiencePage.data.title}
+          href={localeHref(locale, 'experience')}
+          allLabel={copy.all(experiencePage.data.title)}
+        />
+        <div class="home-timeline">
+          {
+            experience.slice(0, HOME_LIMITS.experience).map((doc) => (
+              <HomeCard
+                doc={doc}
+                href={localeHref(locale, `experience/${entrySlug(doc.id)}`)}
+                variant="experience"
+                copy={copy}
+              />
+            ))
+          }
+        </div>
+      </div>
+      <div class="home-col home-col--projects">
+        <HomeSectionHeader
+          index="02"
+          label={copy.selected}
+          title={projectsPage.data.title}
+          href={localeHref(locale, 'post')}
+          allLabel={copy.all(projectsPage.data.title)}
+        />
+        <div class="home-cards-grid">
+          {
+            projects.slice(0, HOME_LIMITS.projects).map((doc) => (
+              <HomeCard
+                doc={doc}
+                href={localeHref(locale, `post/${entrySlug(doc.id)}`)}
+                variant="project"
+                copy={copy}
+              />
+            ))
+          }
+        </div>
+      </div>
+      <div class="home-col home-col--talks">
+        <HomeSectionHeader
+          index="03"
+          label={copy.speaking}
+          title={talksPage.data.title}
+          href={localeHref(locale, 'talks')}
+          allLabel={copy.all(talksPage.data.title)}
+        />
+        <div class="home-talks-list">
+          {
+            talks.slice(0, HOME_LIMITS.talks).map((doc) => (
+              <HomeTalk doc={doc} href={localeHref(locale, `talks/${entrySlug(doc.id)}`)} />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

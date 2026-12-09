@@ -1,0 +1,32 @@
+---
+import type { Locale } from '../i18n';
+import type { MenuItem } from '../lib/content';
+import Nav from './Nav.astro';
+
+interface Props {
+  locale: Locale;
+  route: string;
+  menu: MenuItem[];
+  title: string;
+  description?: string;
+  image?: string;
+  isHome?: boolean;
+  langHref?: string;
+}
+
+const { locale, route, menu, title, description, image, isHome = false, langHref } = Astro.props;
+---
+
+<header
+  class:list={['site-hero', { 'site-hero--image js-parallax': Boolean(image) }]}
+  style={image ? `background-image: url('${image}')` : undefined}
+>
+  <div class="site-hero__overlay">
+    <Nav locale={locale} route={route} menu={menu} langHref={langHref} />
+    <div class="site-hero__content">
+      {isHome && <p class="site-hero__index" aria-hidden="true"><span>00</span></p>}
+      <h1 class="site-hero__title">{title}</h1>
+      {description && <p class="site-hero__desc">{description}</p>}
+    </div>
+  </div>
+</header>

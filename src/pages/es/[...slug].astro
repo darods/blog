@@ -1,0 +1,18 @@
+---
+import SitePage from '../../components/SitePage.astro';
+import { pathsFor, type RouteSpec } from '../../lib/routes';
+import type { Locale } from '../../i18n';
+
+export async function getStaticPaths() {
+  return pathsFor('es');
+}
+
+interface Props {
+  locale: Locale;
+  spec: RouteSpec;
+}
+
+const { locale, spec } = Astro.props;
+---
+
+<SitePage locale={locale} spec={spec} />

@@ -1,0 +1,37 @@
+---
+import type { UI } from '../i18n';
+import { fieldDate, renderDoc, type Doc } from '../lib/content';
+import { isoDate, monthYear } from '../lib/text';
+import { assetUrl } from '../lib/urls';
+
+interface Props {
+  doc: Doc;
+  copy: UI;
+}
+
+const { doc, copy } = Astro.props;
+const { Content } = await renderDoc(doc);
+const image = assetUrl(doc.data.image);
+const dated = fieldDate(doc, 'date');
+---
+
+<article class="article-page">
+  <div class="article-page__inner">
+    {
+      image && (
+        <div class="article-page__hero">
+          <img src={image} alt={doc.data.title} loading="lazy" />
+          <div class="article-page__hero-overlay"></div>
+        </div>
+      )
+    }
+    <div class="article-page__meta">
+      {doc.data.issuer && <span class="article-page__section">{doc.data.issuer.toUpperCase()}</span>}
+      {dated && <time class="article-page__date" datetime={isoDate(dated)}>{monthYear(dated)}</time>}
+    </div>
+    {doc.data.credential_id && <p class="article-page__desc">{copy.credential} {doc.data.credential_id}</p>}
+    <div class="article-page__content">
+      <Content />
+    </div>
+  </div>
+</article>

@@ -1,0 +1,27 @@
+---
+import { ui, type Locale } from '../i18n';
+
+interface Props {
+  action: string;
+}
+
+const { action } = Astro.props;
+const locale: Locale = Astro.url.pathname.includes('/es/') ? 'es' : 'en';
+const copy = ui[locale];
+const labelClass = 'f6 b db mb1 mt3 sans-serif mid-gray';
+const inputClass = 'w-100 f5 pv3 ph3 bg-light-gray bn';
+---
+
+<form class="black-80 sans-serif" accept-charset="UTF-8" action={action} method="POST" role="form">
+  <label class={labelClass} for="name">{copy.yourName}</label>
+  <input type="text" id="name" name="name" class={inputClass} required placeholder=" " aria-labelledby="name" />
+
+  <label class={labelClass} for="email">{copy.email}</label>
+  <input type="email" id="email" name="email" class={inputClass} required placeholder=" " aria-labelledby="email" />
+  <div class="requirements f6 gray glow i ph3 overflow-hidden">{copy.emailNote}</div>
+
+  <label class={labelClass} for="message">{copy.message}</label>
+  <textarea id="message" name="message" class={`${inputClass} h4`} aria-labelledby="message"></textarea>
+
+  <input class="db w-100 mv2 white pa3 bn hover-shadow hover-bg-blck bg-animate bg-black" type="submit" value={copy.send} />
+</form>

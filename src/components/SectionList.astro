@@ -1,0 +1,42 @@
+---
+import type { Locale, UI } from '../i18n';
+import { entrySlug, renderDoc, type Doc, type Section } from '../lib/content';
+import { localeHref } from '../lib/urls';
+import CertCard from './CertCard.astro';
+import SummaryCard from './SummaryCard.astro';
+
+interface Props {
+  locale: Locale;
+  section: Section;
+  page: Doc;
+  docs: Doc[];
+  copy: UI;
+}
+
+const { locale, section, page, docs, copy } = Astro.props;
+const visible = (page.body ?? '').replace(/^import\s.+;?\s*$/gm, '').trim().length > 0;
+const rendered = visible ? await renderDoc(page) : null;
+const Content = rendered?.Content;
+---
+
+<section class="section-list">
+  <div class="section-list__inner">
+    {Content && <div class="section-list__intro"><Content /></div>}
+    <div class="section-list__grid">
+      {
+        section === 'certifications'
+          ? docs.map((doc) => (
+              <CertCard doc={doc} href={localeHref(locale, `certifications/${entrySlug(doc.id)}`)} copy={copy} />
+            ))
+          : docs.map((doc) => (
+              <SummaryCard
+                doc={doc}
+                href={localeHref(locale, `${section}/${entrySlug(doc.id)}`)}
+                section={section}
+                copy={copy}
+              />
+            ))
+      }
+    </div>
+  </div>
+</section>

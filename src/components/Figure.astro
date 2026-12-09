@@ -1,0 +1,65 @@
+---
+import { assetUrl } from '../lib/urls';
+
+interface Props {
+  src?: string;
+  alt?: string;
+  caption?: string;
+  title?: string;
+  class?: string;
+  link?: string;
+  width?: string | number;
+  height?: string | number;
+  loading?: 'eager' | 'lazy';
+  attr?: string;
+  attrlink?: string;
+  target?: string;
+  rel?: string;
+}
+
+const {
+  src = '',
+  alt,
+  caption,
+  title,
+  class: className,
+  link,
+  width,
+  height,
+  loading,
+  attr,
+  attrlink,
+  target,
+  rel,
+} = Astro.props;
+
+const resolved = assetUrl(src) ?? src;
+const altText = alt || undefined;
+const href = link ? (assetUrl(link) ?? link) : undefined;
+const attrHref = attrlink ? (assetUrl(attrlink) ?? attrlink) : undefined;
+---
+
+<figure class={className}>
+  {
+    href ? (
+      <a href={href} target={target} rel={rel}>
+        <img src={resolved} alt={altText} width={width} height={height} loading={loading} />
+      </a>
+    ) : (
+      <img src={resolved} alt={altText} width={width} height={height} loading={loading} />
+    )
+  }
+  {
+    (title || caption || attr) && (
+      <figcaption>
+        {title && <h4>{title}</h4>}
+        {(caption || attr) && (
+          <p>
+            {caption}
+            {attrHref ? <a href={attrHref}>{attr}</a> : attr}
+          </p>
+        )}
+      </figcaption>
+    )
+  }
+</figure>

@@ -1,0 +1,196 @@
+---
+import type { Locale } from '../i18n';
+import { ui } from '../i18n';
+import {
+  DEFAULT_IMAGE,
+  entryDoc,
+  menuItems,
+  pageDoc,
+  sectionDocs,
+  SITE_TITLE,
+  type Doc,
+} from '../lib/content';
+import { cleanText } from '../lib/text';
+import type { RouteSpec } from '../lib/routes';
+import { routePath } from '../lib/routes';
+import { assetUrl, feedHref, localeHref } from '../lib/urls';
+import AboutArticle from './AboutArticle.astro';
+import Article from './Article.astro';
+import CertArticle from './CertArticle.astro';
+import Footer from './Footer.astro';
+import Hero from './Hero.astro';
+import HomeLanding from './HomeLanding.astro';
+import Nav from './Nav.astro';
+import PageCover from './PageCover.astro';
+import SectionList from './SectionList.astro';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  locale: Locale;
+  spec: RouteSpec;
+}
+
+const { locale, spec } = Astro.props;
+const copy = ui[locale];
+const route = routePath(spec);
+const menu = await menuItems(locale);
+const canonical = localeHref(locale, route);
+
+let documentTitle: string | undefined;
+let description: string | undefined;
+let ogTitle = SITE_TITLE;
+let bodyClass = 'bg-black white';
+let feed: string | undefined;
+let home: Doc | undefined;
+let about: Doc | undefined;
+let contact: Doc | undefined;
+let listPage: Doc | undefined;
+let entry: Doc | undefined;
+let sectionPage: Doc | undefined;
+let listDocs: Doc[] = [];
+
+if (spec.kind === 'home') {
+  home = await pageDoc(locale, `${locale}/_index`);
+  documentTitle = home.data.title;
+  description = cleanText(home.data.description);
+  ogTitle = home.data.title;
+  bodyClass = `${home.data.body_classes || 'bg-black white'} kind-home`;
+  feed = feedHref(locale, 'home');
+} else if (spec.kind === 'about') {
+  about = await pageDoc(locale, `${locale}/about/_index`);
+  documentTitle = about.data.title;
+  description = cleanText(about.data.description);
+  ogTitle = about.data.title;
+  bodyClass = 'bg-black white kind-section section-about';
+  feed = feedHref(locale, 'about');
+} else if (spec.kind === 'contact') {
+  contact = await pageDoc(locale, `${locale}/contact`);
+  documentTitle = contact.data.title;
+  description = cleanText(contact.data.description);
+  ogTitle = contact.data.title;
+  bodyClass = 'bg-black white kind-page';
+} else if (spec.kind === 'list') {
+  listPage = await pageDoc(locale, `${locale}/${spec.section}/_index`);
+  listDocs = await sectionDocs(locale, spec.section);
+  documentTitle = listPage.data.title;
+  description = cleanText(listPage.data.description);
+  ogTitle = listPage.data.title;
+  bodyClass = `bg-black white kind-section section-${spec.section}`;
+  feed = feedHref(locale, spec.section);
+} else if (spec.kind === 'entry') {
+  entry = await entryDoc(spec.section, spec.id);
+  sectionPage = await pageDoc(locale, `${locale}/${spec.section}/_index`);
+  documentTitle = entry.data.title;
+  description = cleanText(entry.data.description);
+  ogTitle = entry.data.title;
+  bodyClass = `bg-black white kind-page section-${spec.section}`;
+} else {
+  ogTitle = spec.tax === 'tags' ? 'Tags' : 'Categories';
+  bodyClass = `bg-black white kind-taxonomy section-${spec.tax}`;
+  feed = feedHref(locale, spec.tax);
+}
+
+const taxTitle = spec.kind === 'taxonomy' ? ogTitle : '';
+---
+
+<Base
+  locale={locale}
+  documentTitle={documentTitle}
+  description={description}
+  bodyClass={bodyClass}
+  canonical={canonical}
+  ogTitle={ogTitle}
+  feed={feed}
+>
+  {
+    spec.kind === 'home' && home && (
+      <Hero
+        slot="header"
+        locale={locale}
+        route={route}
+        menu={menu}
+        title={home.data.title}
+        description={description}
+        image={assetUrl(home.data.featured_image)}
+        isHome
+      />
+    )
+  }
+  {spec.kind === 'about' && <Nav slot="header" locale={locale} route={route} menu={menu} />}
+  {
+    spec.kind === 'contact' && contact && (
+      <PageCover
+        slot="header"
+        locale={locale}
+        route={route}
+        menu={menu}
+        title={contact.data.title}
+        description={description}
+        image={assetUrl(contact.data.featured_image)}
+        omitText={contact.data.omit_header_text}
+      />
+    )
+  }
+  {
+    spec.kind === 'list' && listPage && (
+      <Hero
+        slot="header"
+        locale={locale}
+        route={route}
+        menu={menu}
+        title={listPage.data.title}
+        description={description}
+        image={assetUrl(listPage.data.featured_image) ?? assetUrl(DEFAULT_IMAGE)}
+      />
+    )
+  }
+  {
+    spec.kind === 'entry' && entry && spec.section === 'certifications' && (
+      <Hero
+        slot="header"
+        locale={locale}
+        route={route}
+        menu={menu}
+        title={entry.data.title}
+        description={description}
+        image={assetUrl(entry.data.featured_image) ?? assetUrl(DEFAULT_IMAGE)}
+      />
+    )
+  }
+  {
+    spec.kind === 'entry' && entry && spec.section !== 'certifications' && (
+      <PageCover
+        slot="header"
+        locale={locale}
+        route={route}
+        menu={menu}
+        title={entry.data.title}
+        description={description}
+        image={assetUrl(entry.data.featured_image)}
+        omitText={entry.data.omit_header_text}
+      />
+    )
+  }
+  {
+    spec.kind === 'taxonomy' && (
+      <Hero slot="header" locale={locale} route={route} menu={menu} title={taxTitle} image={assetUrl(DEFAULT_IMAGE)} />
+    )
+  }
+
+  {spec.kind === 'home' && home && <HomeLanding locale={locale} home={home} copy={copy} />}
+  {spec.kind === 'about' && about && <AboutArticle doc={about} />}
+  {spec.kind === 'contact' && contact && <Article doc={contact} sectionTitle="" copy={copy} showMeta={false} />}
+  {
+    spec.kind === 'list' && listPage && (
+      <SectionList locale={locale} section={spec.section} page={listPage} docs={listDocs} copy={copy} />
+    )
+  }
+  {spec.kind === 'entry' && entry && spec.section === 'certifications' && <CertArticle doc={entry} copy={copy} />}
+  {
+    spec.kind === 'entry' && entry && sectionPage && spec.section !== 'certifications' && (
+      <Article doc={entry} sectionTitle={sectionPage.data.title} copy={copy} />
+    )
+  }
+
+  <Footer slot="footer" locale={locale} />
+</Base>
