@@ -169,7 +169,7 @@
   position: relative;
   min-height: 100%;
   overflow: hidden;
-  background: #0a0b0d;
+  background: #1c1f24;
 }
 
 .home-card__media img {
@@ -177,13 +177,12 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: grayscale(1) contrast(1.08) brightness(0.9);
-  transition: filter 0.5s var(--ease), transform 0.7s var(--ease);
+  filter: none;
+  transition: transform 0.7s var(--ease);
 }
 
 .home-card:hover .home-card__media img {
-  filter: grayscale(0.2) contrast(1.04) brightness(1);
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .home-card__body {
@@ -278,7 +277,7 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: grayscale(1) contrast(1.08);
+  filter: none;
 }
 
 .home-talk__date {

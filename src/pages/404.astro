@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
 import PageCover from '../components/PageCover.astro';
+import SurfaceSeam from '../components/SurfaceSeam.astro';
 import { menuItems } from '../lib/content';
 
 const locale = 'en' as const;
@@ -16,7 +17,7 @@ const route = '404.html';
   ogTitle="404 Page not found"
 >
   <PageCover slot="header" locale={locale} route={route} menu={menu} title="404 Page not found" langHref="/blog/es/404.html" />
-  <div class="surface-pass surface-pass--to-light" aria-hidden="true"></div>
+  <SurfaceSeam />
   <article class="article-page">
     <div class="article-page__inner">
       <h1 class="article-page__title">This is not the page you were looking for</h1>

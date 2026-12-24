@@ -13,6 +13,7 @@ import HomeCard from './HomeCard.astro';
 import HomeSectionHeader from './HomeSectionHeader.astro';
 import HomeTalk from './HomeTalk.astro';
 import ProjectCard from './ProjectCard.astro';
+import SurfaceSeam from './SurfaceSeam.astro';
 
 interface Props {
   locale: Locale;
@@ -46,7 +47,7 @@ const stats = [
 ---
 
 <div class="home-landing">
-  <div class="surface-pass surface-pass--to-light" aria-hidden="true"></div>
+  <SurfaceSeam />
 
   {Content && (
     <section class="home-intro surface surface--light">
@@ -69,7 +70,7 @@ const stats = [
     </div>
   </section>
 
-  <div class="surface-pass surface-pass--to-dark" aria-hidden="true"></div>
+  <SurfaceSeam />
 
   <section class="home-band surface surface--dark">
     <div class="home-band__inner">
@@ -95,7 +96,7 @@ const stats = [
     </div>
   </section>
 
-  <div class="surface-pass surface-pass--to-light" aria-hidden="true"></div>
+  <SurfaceSeam />
 
   <section class="home-band surface surface--light">
     <div class="home-band__inner">
@@ -121,7 +122,7 @@ const stats = [
     </div>
   </section>
 
-  <div class="surface-pass surface-pass--to-dark" aria-hidden="true"></div>
+  <SurfaceSeam />
 
   <section class="home-band surface surface--dark">
     <div class="home-band__inner">
@@ -141,4 +142,6 @@ const stats = [
       </div>
     </div>
   </section>
+
+  <SurfaceSeam />
 </div>

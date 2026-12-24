@@ -1,24 +1,24 @@
-/* Stealth-luxury defense tech. Obsidian and bone, titanium accent, matte grain. */
+/* Stealth-luxury defense tech. Graphite and bone, titanium accent, matte grain. */
 
 :root {
-  --bg: #f2f2ef;
-  --bg-elev: #e8e8e4;
-  --bg-card: #ecece8;
-  --bg-card-strong: #e4e4df;
-  --ink: #0a0b0d;
+  --bg: #f3f3f0;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-strong: #ecece8;
+  --ink: #181a1f;
   --ink-soft: #2c3036;
   --muted: #5c636c;
-  --line: rgba(10, 11, 13, 0.14);
-  --line-strong: rgba(10, 11, 13, 0.32);
+  --line: rgba(24, 26, 31, 0.14);
+  --line-strong: rgba(24, 26, 31, 0.32);
   --accent: #a1a8b3;
   --accent-ink: #3d444d;
   --steel: #c5ccd6;
-  --dark: #0a0b0d;
-  --dark-elev: #111215;
-  --dark-card: #16181d;
+  --dark: #181a1f;
+  --dark-elev: #1c1f24;
+  --dark-card: #23262d;
   --dark-text: #ffffff;
   --dark-muted: #a1a8b3;
-  --dark-line: rgba(255, 255, 255, 0.14);
+  --dark-line: rgba(255, 255, 255, 0.16);
   --display: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
   --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -132,33 +132,37 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--dark-text);
 }
 
-.surface-pass {
+.surface-seam {
   position: relative;
-  height: 88px;
-  margin-top: -1px;
+  height: 34px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
   pointer-events: none;
 }
 
-.surface-pass--to-light {
-  background: linear-gradient(
-    180deg,
-    #0a0b0d 0%,
-    #17191d 24%,
-    #3c4046 50%,
-    #9b9d9c 76%,
-    #f2f2ef 100%
-  );
+.surface-seam canvas,
+.glitch-field {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.surface-pass--to-dark {
-  background: linear-gradient(
-    180deg,
-    #f2f2ef 0%,
-    #c5c6c2 24%,
-    #5a5e64 52%,
-    #1a1c20 78%,
-    #0a0b0d 100%
-  );
+.glitch-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.site-hero--home .site-hero__overlay,
+.site-hero--home .site-nav,
+.site-hero--home .site-hero__content {
+  position: relative;
+  z-index: 1;
 }
 
 /* ── Navigation ───────────────────────────────────────────── */
@@ -167,7 +171,7 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
   z-index: 100;
   border-bottom: 1px solid var(--line);
-  background: rgba(242, 242, 239, 0.9);
+  background: rgba(243, 243, 240, 0.92);
   backdrop-filter: blur(14px);
 }
 
@@ -627,7 +631,7 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #111215;
+  background: #1c1f24;
   border-bottom: 1px solid var(--line);
 }
 
@@ -637,9 +641,9 @@ h1, h2, h3, h4, h5, h6 {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: grayscale(1) contrast(1.12) brightness(0.86);
-  transform: scale(1.02);
-  transition: filter 0.55s var(--ease), transform 0.7s var(--ease);
+  filter: none;
+  transform: scale(1.01);
+  transition: transform 0.7s var(--ease), filter 0.45s var(--ease);
 }
 
 .project-card__media::after,
@@ -657,13 +661,18 @@ h1, h2, h3, h4, h5, h6 {
   object-fit: contain;
   filter: none;
   transform: none;
-  background: #0a0b0d;
+  background: #181a1f;
 }
 
 .summary-card:hover .summary-card__media img,
 .project-card:hover .project-card__media img {
-  filter: grayscale(0.15) contrast(1.04) brightness(1);
-  transform: scale(1.06);
+  filter: none;
+  transform: scale(1.045);
+}
+
+.project-card:hover .project-card__media,
+.summary-card:hover .summary-card__media {
+  box-shadow: inset 1px 0 0 rgba(255, 64, 96, 0.28), inset -1px 0 0 rgba(64, 196, 255, 0.28);
 }
 
 .project-card:hover .project-card__media img[src$=".svg"] {

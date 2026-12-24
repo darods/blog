@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import PageCover from '../../components/PageCover.astro';
+import SurfaceSeam from '../../components/SurfaceSeam.astro';
 import { menuItems } from '../../lib/content';
 
 const locale = 'es' as const;
@@ -22,7 +23,7 @@ const menu = await menuItems(locale);
     title="404 Página no encontrada"
     langHref="/blog/404.html"
   />
-  <div class="surface-pass surface-pass--to-light" aria-hidden="true"></div>
+  <SurfaceSeam />
   <article class="article-page">
     <div class="article-page__inner">
       <h1 class="article-page__title">Esta no es la página que buscabas</h1>

@@ -22,6 +22,7 @@ const onDark = isHome || dark;
 ---
 
 <header class:list={['site-hero', { 'site-hero--home': isHome, 'site-hero--dark': onDark, 'surface': true, 'surface--dark': onDark }]}>
+  {isHome && <canvas class="glitch-field js-glitch-hero" aria-hidden="true"></canvas>}
   <div class="site-hero__overlay">
     <Nav locale={locale} route={route} menu={menu} langHref={langHref} />
     <div class="site-hero__content">

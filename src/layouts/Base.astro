@@ -3,6 +3,7 @@ import type { Locale } from '../i18n';
 import { ui } from '../i18n';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../lib/content';
 import { absoluteUrl, withBase } from '../lib/urls';
+import SurfaceSeam from '../components/SurfaceSeam.astro';
 
 interface Props {
   locale: Locale;
@@ -28,7 +29,7 @@ const robots = import.meta.env.PROD ? 'INDEX, FOLLOW' : 'NOINDEX, NOFOLLOW';
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#0a0b0d" />
+    <meta name="theme-color" content="#181a1f" />
     <title>{title}</title>
     <link rel="canonical" href={absoluteUrl(canonical)} />
     <meta name="description" content={summary} />
@@ -39,8 +40,8 @@ const robots = import.meta.env.PROD ? 'INDEX, FOLLOW' : 'NOINDEX, NOFOLLOW';
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     />
-    <link rel="stylesheet" href={`${withBase('css/custom.css')}?v=2026.12.24.3`} />
-    <link rel="stylesheet" href={`${withBase('css/home.css')}?v=2026.12.24.3`} />
+    <link rel="stylesheet" href={`${withBase('css/custom.css')}?v=2026.12.24.4`} />
+    <link rel="stylesheet" href={`${withBase('css/home.css')}?v=2026.12.24.4`} />
     {
       feed && (
         <>
@@ -63,13 +64,13 @@ const robots = import.meta.env.PROD ? 'INDEX, FOLLOW' : 'NOINDEX, NOFOLLOW';
     <a class="skip-link" href="#content">{copy.skip}</a>
     <slot name="header" />
     {!bodyClass.includes('kind-home') && !bodyClass.includes('section-about') && (
-      <div class="surface-pass surface-pass--to-light" aria-hidden="true"></div>
+      <SurfaceSeam />
     )}
     <main id="content" role="main">
       <slot />
     </main>
     {!bodyClass.includes('kind-home') && (
-      <div class="surface-pass surface-pass--to-dark" aria-hidden="true"></div>
+      <SurfaceSeam />
     )}
     <slot name="footer" />
     <script is:inline src={withBase('js/site.js')}></script>

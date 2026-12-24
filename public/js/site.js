@@ -78,6 +78,78 @@
     whenSeen(Array.prototype.slice.call(document.querySelectorAll("[data-scramble]")), scramble);
   }
 
+  var fieldGlyphs = "01:=.+*#/\\|<>";
+
+  function fitCanvas(canvas) {
+    var rect = canvas.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var width = Math.max(1, Math.floor(rect.width));
+    var height = Math.max(1, Math.floor(rect.height));
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, width: width, height: height };
+  }
+
+  function drawTelemetry(canvas, time, dense) {
+    var fitted = fitCanvas(canvas);
+    if (!fitted) return;
+    var ctx = fitted.ctx;
+    var width = fitted.width;
+    var height = fitted.height;
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = "#181a1f";
+    ctx.fillRect(0, 0, width, height);
+
+    var rowH = dense ? 7 : 8;
+    var colW = dense ? 7 : 8;
+    var drift = reduce ? 0 : (time * 0.012) % colW;
+    var pulse = reduce ? 0 : Math.max(0, Math.sin(time * 0.0011) - 0.72) * 8;
+    ctx.font = (dense ? "7px" : "8px") + " IBM Plex Mono, ui-monospace, monospace";
+    ctx.textBaseline = "top";
+
+    for (var y = 0; y < height; y += rowH) {
+      var scan = 0.18 + ((y / rowH) % 2) * 0.08;
+      for (var x = -colW; x < width + colW; x += colW) {
+        var seed = Math.abs(Math.sin((x + 13) * 0.17 + (y + 7) * 0.11 + time * 0.00035));
+        var ch = fieldGlyphs.charAt(Math.floor(seed * fieldGlyphs.length));
+        var px = x + drift;
+        ctx.fillStyle = "rgba(197, 204, 214," + (0.16 + seed * 0.28) + ")";
+        ctx.fillText(ch, px, y);
+        if (pulse > 0.4 && seed > 0.82) {
+          ctx.fillStyle = "rgba(255, 72, 96," + (0.18 + pulse * 0.04) + ")";
+          ctx.fillText(ch, px - 1.2, y);
+          ctx.fillStyle = "rgba(72, 196, 255," + (0.18 + pulse * 0.04) + ")";
+          ctx.fillText(ch, px + 1.2, y);
+        }
+      }
+      ctx.fillStyle = "rgba(255,255,255," + (scan * 0.08) + ")";
+      ctx.fillRect(0, y + rowH - 1, width, 1);
+    }
+  }
+
+  var hero = document.querySelector(".js-glitch-hero");
+  var seams = Array.prototype.slice.call(document.querySelectorAll(".js-glitch-seam"));
+  var last = 0;
+
+  function paint(now) {
+    if (!reduce && now - last < 42) {
+      window.requestAnimationFrame(paint);
+      return;
+    }
+    last = now;
+    if (hero) drawTelemetry(hero, now, true);
+    seams.forEach(function (canvas) { drawTelemetry(canvas, now, false); });
+    if (!reduce) window.requestAnimationFrame(paint);
+  }
+
+  if (hero || seams.length) {
+    paint(0);
+    window.addEventListener("resize", function () { paint(performance.now()); }, { passive: true });
+  }
+
   if (reduce) return;
 
   var drifts = Array.prototype.slice.call(document.querySelectorAll(".js-drift"));
@@ -90,10 +162,8 @@
       var rect = el.getBoundingClientRect();
       var progress = (view - rect.top) / (view + rect.height);
       var clamped = Math.max(0, Math.min(1, progress));
-      var shift = (0.5 - clamped) * 18;
-      var fade = 0.72 + clamped * 0.28;
+      var shift = (0.5 - clamped) * 14;
       el.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
-      el.style.opacity = fade.toFixed(3);
     });
     ticking = false;
   }
