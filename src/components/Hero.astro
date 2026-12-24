@@ -10,53 +10,27 @@ interface Props {
   menu: MenuItem[];
   title: string;
   description?: string;
-  image?: string;
+  eyebrow?: string;
   isHome?: boolean;
+  dark?: boolean;
   langHref?: string;
 }
 
-const { locale, route, menu, title, description, image, isHome = false, langHref } = Astro.props;
+const { locale, route, menu, title, description, eyebrow, isHome = false, dark = false, langHref } = Astro.props;
 const copy = ui[locale];
-const ticker = `${copy.ticker}${copy.ticker}`;
+const onDark = isHome || dark;
 ---
 
-<header
-  class:list={['site-hero', { 'site-hero--image js-parallax': Boolean(image) }, { 'site-hero--home': isHome }]}
-  style={image ? `background-image: url('${image}')` : undefined}
->
+<header class:list={['site-hero', { 'site-hero--home': isHome, 'site-hero--dark': onDark, 'surface': true, 'surface--dark': onDark }]}>
+  {isHome && <canvas class="glitch-field js-glitch-hero" aria-hidden="true"></canvas>}
   <div class="site-hero__overlay">
     <Nav locale={locale} route={route} menu={menu} langHref={langHref} />
-    <div class:list={['site-hero__content', { 'site-hero__content--home': isHome }]}>
-      <div class="site-hero__copy">
-        {
-          isHome && (
-            <p class="spec-row spec-row--hero">
-              <span>{copy.unit}</span>
-              <span>{copy.serial}</span>
-            </p>
-          )
-        }
-        {isHome && <p class="site-hero__index" aria-hidden="true"><span>00</span></p>}
-        <h1 class="site-hero__title" data-scramble={isHome ? true : undefined}>{title}</h1>
+    <div class="site-hero__content">
+      <div class="site-hero__copy js-drift">
+        {(eyebrow || isHome) && <p class="site-hero__eyebrow">{eyebrow || copy.homeEyebrow}</p>}
+        <h1 class="site-hero__title" data-scramble>{title}</h1>
         {description && <p class="site-hero__desc">{description}</p>}
       </div>
-      {
-        isHome && (
-          <pre class="boot-log" aria-label={copy.unit}>{copy.boot.map((line) => (
-            <span class="boot-log__line">{line}</span>
-          ))}</pre>
-        )
-      }
     </div>
   </div>
-  {
-    isHome && (
-      <div class="ticker">
-        <div class="ticker__track">
-          <p class="ticker__set">{ticker}</p>
-          <p class="ticker__set" aria-hidden="true">{ticker}</p>
-        </div>
-      </div>
-    )
-  }
 </header>

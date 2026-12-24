@@ -5,11 +5,10 @@ import type { Locale } from '../i18n';
 import type { CalendarDate } from './text';
 
 export const SITE_TITLE = 'Daniel Rodríguez';
-export const SITE_DESCRIPTION = "The last theme you'll ever need. Maybe.";
-export const DEFAULT_IMAGE = '/images/cyberpunk-vr-girl-scifi-lp.jpg';
+export const SITE_DESCRIPTION = 'Site reliability engineer. Systems, radio, and infrastructure.';
 export const GITHUB = 'https://github.com/darods';
 export const LINKEDIN = 'https://www.linkedin.com/in/darods/';
-export const HOME_LIMITS = { experience: 8, projects: 7, talks: 6 } as const;
+export const HOME_LIMITS = { experience: 8, projects: 6, talks: 6 } as const;
 
 export const SECTIONS = ['experience', 'post', 'talks', 'certifications'] as const;
 export type Section = (typeof SECTIONS)[number];
@@ -28,6 +27,8 @@ export interface DocData {
   body_classes?: string;
   omit_header_text?: boolean;
   type?: string;
+  repo?: string;
+  tags?: string[];
 }
 
 export interface Doc {

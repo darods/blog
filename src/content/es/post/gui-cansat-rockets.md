@@ -1,12 +1,17 @@
 ---
 date: 2020-03-08T10:58:08-04:00
-description: "Interfaz gráfica para la visualización de datos enviados en tiempo real por computadoras de vuelo de picosatelites o cohetes modelo."
+description: "Interfaz de telemetría en tiempo real para CanSats y computadoras de vuelo, con pipeline de CI, análisis de seguridad CodeQL y pruebas automatizadas."
 featured_image: "/images/gui-cansat-cohete.png"
 weight: 1
 title: "Visor de Datos Satelitales"
+repo: "https://github.com/darods/CanSat-Ground-station"
+tags: ["Python", "PyQt", "Telemetría", "CI"]
 ---
 
-[Haz clic aquí para ver el repositorio](https://github.com/el-NASA/CanSat-Ground-station)
+[Haz clic aquí para ver el repositorio](https://github.com/darods/CanSat-Ground-station)
+
+El repositorio incluye un pipeline de CI en GitHub Actions, análisis de seguridad CodeQL y pruebas automatizadas del flujo de telemetría.
+
 # GUI Estación terrestre para CanSat u OBC's
 Código de una GUI para una estación terrestre para CanSats y/o OBCs donde se muestran los datos de diferentes sensores en tiempo real. **No se necesitan sensores para probarlo**.
 
@@ -115,6 +120,6 @@ ___
 * Muchas otras personas frías en el desbordamiento de la pila.
 ___
 # Licencia
-Es [MIT](https://github.com/el-NASA/Estacion-Terrena/blob/master/LICENSE) &lt;3. (por ahora)
+Es [MIT](https://github.com/darods/CanSat-Ground-station/blob/master/LICENSE) &lt;3. (por ahora)
 
 Desarrollado por Daniel Alejandro Rodríguez Suárez, líder del semillero de investigación ATL, vinculado al grupo de investigación LIDER de la Universidad Distrital.

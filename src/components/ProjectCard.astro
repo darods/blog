@@ -1,0 +1,58 @@
+---
+import type { Locale, UI } from '../i18n';
+import type { Doc } from '../lib/content';
+import { fieldDate } from '../lib/content';
+import { cleanText, hugoTruncate, isoDate, monthYear, plainText } from '../lib/text';
+import { assetUrl } from '../lib/urls';
+
+interface Props {
+  doc: Doc;
+  href: string;
+  copy: UI;
+  locale: Locale;
+}
+
+const { doc, href, copy, locale } = Astro.props;
+const image = assetUrl(doc.data.featured_image);
+const dated = fieldDate(doc, 'date');
+const when = dated ? monthYear(dated, locale, true) : '';
+const datetime = dated ? isoDate(dated) : '';
+const blurb = cleanText(doc.data.description) || hugoTruncate(plainText(doc.body), 160);
+const tags = doc.data.tags ?? [];
+---
+
+<article class="project-card js-reveal">
+  {
+    image && (
+      <a class="project-card__media" href={href} tabindex="-1" aria-hidden="true">
+        <img src={image} alt="" loading="lazy" />
+      </a>
+    )
+  }
+  <div class="project-card__body">
+    <div class="project-card__meta">
+      {when && <time class="project-card__date" datetime={datetime}>{when}</time>}
+    </div>
+    <h3 class="project-card__title"><a href={href}>{doc.data.title}</a></h3>
+    {
+      tags.length > 0 && (
+        <ul class="project-card__tags">
+          {tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+    {blurb && <p class="project-card__desc">{blurb}</p>}
+    <div class="project-card__links">
+      <a href={href}>{copy.readMore} →</a>
+      {
+        doc.data.repo && (
+          <a href={doc.data.repo} target="_blank" rel="noopener">
+            {copy.viewRepo} →
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

@@ -1,5 +1,5 @@
 ---
-import type { UI } from '../i18n';
+import type { Locale, UI } from '../i18n';
 import { fieldDate, renderDoc, type Doc } from '../lib/content';
 import { fullDate, isoDate, monthYear } from '../lib/text';
 
@@ -7,21 +7,23 @@ interface Props {
   doc: Doc;
   sectionTitle: string;
   copy: UI;
+  locale: Locale;
   showMeta?: boolean;
 }
 
-const { doc, sectionTitle, copy, showMeta = true } = Astro.props;
+const { doc, sectionTitle, copy, locale, showMeta = true } = Astro.props;
 const { Content } = await renderDoc(doc);
 const start = fieldDate(doc, 'start');
 const end = fieldDate(doc, 'end');
 const dated = fieldDate(doc, 'date');
 const when = start
-  ? `${monthYear(start)} – ${end ? monthYear(end) : copy.present}`
+  ? `${monthYear(start, locale)} – ${end ? monthYear(end, locale) : copy.present}`
   : dated
-    ? fullDate(dated)
+    ? fullDate(dated, locale)
     : '';
 const datetime = start ? isoDate(start) : dated ? isoDate(dated) : '';
 const description = doc.data.description?.trim();
+const tags = doc.data.tags ?? [];
 ---
 
 <article class="article-page">
@@ -29,8 +31,7 @@ const description = doc.data.description?.trim();
     {
       showMeta && (
         <div class="article-page__meta">
-          <span class="article-page__section">{copy.unit}</span>
-          {sectionTitle && <span class="article-page__section">{sectionTitle.toUpperCase()}</span>}
+          {sectionTitle && <span class="article-page__section">{sectionTitle}</span>}
           {when && (
             <time class="article-page__date" datetime={datetime}>
               {when}
@@ -47,8 +48,26 @@ const description = doc.data.description?.trim();
         </>
       )
     }
+    {
+      doc.data.repo && (
+        <p class="article-repo">
+          <a href={doc.data.repo} target="_blank" rel="noopener">
+            {copy.viewRepo}: {doc.data.repo.replace(/^https?:\/\//, '')}
+          </a>
+        </p>
+      )
+    }
     <div class="article-page__content">
       <Content />
     </div>
+    {
+      tags.length > 0 && (
+        <div class="article-tags">
+          {tags.map((tag) => (
+            <span class="article-tags__pill">{tag}</span>
+          ))}
+        </div>
+      )
+    }
   </div>
 </article>

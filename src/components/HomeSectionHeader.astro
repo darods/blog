@@ -5,19 +5,12 @@ interface Props {
   title: string;
   href: string;
   allLabel: string;
-  unit?: string;
 }
 
-const { index, label, title, href, allLabel, unit } = Astro.props;
+const { index, label, title, href, allLabel } = Astro.props;
 ---
 
-<header class="home-section-header">
-  {unit && (
-    <p class="spec-row">
-      <span>SEC {index}</span>
-      <span>{unit}</span>
-    </p>
-  )}
+<header class="home-section-header js-drift">
   <div class="home-section-header__text">
     <span class="home-section-header__index">{index}</span>
     <span class="home-section-header__label">{label}</span>
