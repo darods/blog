@@ -26,6 +26,9 @@ const tags = doc.data.tags ?? [];
     image && (
       <a class="project-card__media" href={href} tabindex="-1" aria-hidden="true">
         <img src={image} alt="" loading="lazy" />
+        <img class="project-card__slice project-card__slice--red" src={image} alt="" loading="lazy" />
+        <img class="project-card__slice project-card__slice--cyan" src={image} alt="" loading="lazy" />
+        <span class="project-card__scan"></span>
       </a>
     )
   }
