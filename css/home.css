@@ -235,6 +235,12 @@
   color: var(--dark-text);
 }
 
+.surface--dark .project-card:hover,
+.surface--dark .project-card:focus-within {
+  border-color: rgba(255, 255, 255, 0.72);
+  background: var(--dark-card);
+}
+
 .surface--dark .project-card__title,
 .surface--dark .project-card__links,
 .surface--dark .project-card__links a { color: #ffffff; }
@@ -324,6 +330,14 @@
   .home-exp-grid,
   .home-talks-grid,
   .home-projects-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface--dark .project-card:hover,
+  .surface--dark .project-card:focus-within {
+    border-color: rgba(255, 255, 255, 0.72);
+    background: var(--dark-card);
+  }
 }
 
 @media (max-width: 540px) {
