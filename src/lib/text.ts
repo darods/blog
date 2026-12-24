@@ -1,25 +1,46 @@
+import type { Locale } from '../i18n';
+
 export interface CalendarDate {
   y: number;
   m: number;
   d: number;
 }
 
-const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
+const MONTHS: Record<Locale, string[]> = {
+  en: [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ],
+  es: [
+    'enero',
+    'febrero',
+    'marzo',
+    'abril',
+    'mayo',
+    'junio',
+    'julio',
+    'agosto',
+    'septiembre',
+    'octubre',
+    'noviembre',
+    'diciembre',
+  ],
+};
 
-const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS_SHORT: Record<Locale, string[]> = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+};
 
 export function cleanText(value: string | undefined): string {
   if (!value) return '';
@@ -70,13 +91,14 @@ export function hugoTruncate(value: string, length: number): string {
   return value;
 }
 
-export function monthYear(date: CalendarDate, short = false): string {
-  const names = short ? MONTHS_SHORT : MONTHS;
+export function monthYear(date: CalendarDate, locale: Locale = 'en', short = false): string {
+  const names = short ? MONTHS_SHORT[locale] : MONTHS[locale];
   return `${names[date.m - 1]} ${date.y}`;
 }
 
-export function fullDate(date: CalendarDate): string {
-  return `${MONTHS[date.m - 1]} ${date.d}, ${date.y}`;
+export function fullDate(date: CalendarDate, locale: Locale = 'en'): string {
+  if (locale === 'es') return `${date.d} de ${MONTHS.es[date.m - 1]} de ${date.y}`;
+  return `${MONTHS.en[date.m - 1]} ${date.d}, ${date.y}`;
 }
 
 export function isoDate(date: CalendarDate): string {
@@ -85,6 +107,6 @@ export function isoDate(date: CalendarDate): string {
   return `${date.y}-${month}-${day}`;
 }
 
-export function shortMonth(date: CalendarDate): string {
-  return MONTHS_SHORT[date.m - 1] ?? '';
+export function shortMonth(date: CalendarDate, locale: Locale = 'en'): string {
+  return MONTHS_SHORT[locale][date.m - 1] ?? '';
 }

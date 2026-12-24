@@ -9,24 +9,22 @@ interface Props {
   menu: MenuItem[];
   title?: string;
   description?: string;
-  image?: string;
+  eyebrow?: string;
   omitText?: boolean;
   langHref?: string;
 }
 
-const { locale, route, menu, title, description, image, omitText = false, langHref } = Astro.props;
+const { locale, route, menu, title, description, eyebrow, omitText = false, langHref } = Astro.props;
 ---
 
-<header
-  class:list={['page-cover', image ? 'page-cover--image js-parallax' : 'page-cover--plain']}
-  style={image ? `background-image: url('${image}')` : undefined}
->
+<header class="page-cover page-cover--plain">
   <div class="page-cover__overlay">
     <Nav locale={locale} route={route} menu={menu} langHref={langHref} />
     <div class="page-cover__content">
       {
         !omitText && title && (
           <>
+            {eyebrow && <p class="page-cover__eyebrow">{eyebrow}</p>}
             <h1 class="page-cover__title">{title}</h1>
             {description && <p class="page-cover__desc">{description}</p>}
           </>

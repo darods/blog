@@ -12,6 +12,7 @@ import { localeHref } from '../lib/urls';
 import HomeCard from './HomeCard.astro';
 import HomeSectionHeader from './HomeSectionHeader.astro';
 import HomeTalk from './HomeTalk.astro';
+import ProjectCard from './ProjectCard.astro';
 
 interface Props {
   locale: Locale;
@@ -54,13 +55,9 @@ const stats = [
   <section class="home-stats" aria-label="Overview">
     <div class="home-stats__inner">
       {
-        stats.map((stat, index) => (
+        stats.map((stat) => (
           <div class="home-stat">
-            <span class="home-stat__plate">0{index + 1}</span>
-            <span
-              class:list={['home-stat__value', { 'home-stat__value--skills': !stat.count }]}
-              data-count={stat.count ? stat.value : undefined}
-            >
+            <span class:list={['home-stat__value', { 'home-stat__value--skills': !stat.count }]}>
               {stat.value}
             </span>
             <span class="home-stat__label">{stat.label}</span>
@@ -77,7 +74,6 @@ const stats = [
       title={experiencePage.data.title}
       href={localeHref(locale, 'experience')}
       allLabel={copy.all(experiencePage.data.title)}
-      unit={copy.unit}
     />
     <div class="home-exp-grid">
       {
@@ -85,15 +81,13 @@ const stats = [
           <HomeCard
             doc={doc}
             href={localeHref(locale, `experience/${entrySlug(doc.id)}`)}
-            variant="experience"
             copy={copy}
+            locale={locale}
           />
         ))
       }
     </div>
   </section>
-
-  <p class="caution"><span>{copy.caution}</span> {copy.cautionNote}</p>
 
   <section class="home-band">
     <HomeSectionHeader
@@ -102,16 +96,15 @@ const stats = [
       title={projectsPage.data.title}
       href={localeHref(locale, 'post')}
       allLabel={copy.all(projectsPage.data.title)}
-      unit={copy.serial}
     />
-    <div class="home-bento">
+    <div class="home-projects-grid">
       {
         projects.slice(0, HOME_LIMITS.projects).map((doc) => (
-          <HomeCard
+          <ProjectCard
             doc={doc}
             href={localeHref(locale, `post/${entrySlug(doc.id)}`)}
-            variant="project"
             copy={copy}
+            locale={locale}
           />
         ))
       }
@@ -125,12 +118,11 @@ const stats = [
       title={talksPage.data.title}
       href={localeHref(locale, 'talks')}
       allLabel={copy.all(talksPage.data.title)}
-      unit={copy.unit}
     />
     <div class="home-talks-grid">
       {
         talks.slice(0, HOME_LIMITS.talks).map((doc) => (
-          <HomeTalk doc={doc} href={localeHref(locale, `talks/${entrySlug(doc.id)}`)} />
+          <HomeTalk doc={doc} href={localeHref(locale, `talks/${entrySlug(doc.id)}`)} locale={locale} />
         ))
       }
     </div>

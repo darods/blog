@@ -2,7 +2,6 @@
 import type { Locale } from '../i18n';
 import { ui } from '../i18n';
 import {
-  DEFAULT_IMAGE,
   entryDoc,
   menuItems,
   pageDoc,
@@ -13,7 +12,7 @@ import {
 import { cleanText } from '../lib/text';
 import type { RouteSpec } from '../lib/routes';
 import { routePath } from '../lib/routes';
-import { assetUrl, feedHref, localeHref } from '../lib/urls';
+import { feedHref, localeHref } from '../lib/urls';
 import AboutArticle from './AboutArticle.astro';
 import Article from './Article.astro';
 import CertArticle from './CertArticle.astro';
@@ -39,7 +38,7 @@ const canonical = localeHref(locale, route);
 let documentTitle: string | undefined;
 let description: string | undefined;
 let ogTitle = SITE_TITLE;
-let bodyClass = 'bg-black white';
+let bodyClass = 'kind-page';
 let feed: string | undefined;
 let home: Doc | undefined;
 let about: Doc | undefined;
@@ -54,28 +53,28 @@ if (spec.kind === 'home') {
   documentTitle = home.data.title;
   description = cleanText(home.data.description);
   ogTitle = home.data.title;
-  bodyClass = `${home.data.body_classes || 'bg-black white'} kind-home`;
+  bodyClass = 'home-page kind-home';
   feed = feedHref(locale, 'home');
 } else if (spec.kind === 'about') {
   about = await pageDoc(locale, `${locale}/about/_index`);
   documentTitle = about.data.title;
   description = cleanText(about.data.description);
   ogTitle = about.data.title;
-  bodyClass = 'bg-black white kind-section section-about';
+  bodyClass = 'kind-section section-about';
   feed = feedHref(locale, 'about');
 } else if (spec.kind === 'contact') {
   contact = await pageDoc(locale, `${locale}/contact`);
   documentTitle = contact.data.title;
   description = cleanText(contact.data.description);
   ogTitle = contact.data.title;
-  bodyClass = 'bg-black white kind-page';
+  bodyClass = 'kind-page';
 } else if (spec.kind === 'list') {
   listPage = await pageDoc(locale, `${locale}/${spec.section}/_index`);
   listDocs = await sectionDocs(locale, spec.section);
   documentTitle = listPage.data.title;
   description = cleanText(listPage.data.description);
   ogTitle = listPage.data.title;
-  bodyClass = `bg-black white kind-section section-${spec.section}`;
+  bodyClass = `kind-section section-${spec.section}`;
   feed = feedHref(locale, spec.section);
 } else if (spec.kind === 'entry') {
   entry = await entryDoc(spec.section, spec.id);
@@ -83,10 +82,10 @@ if (spec.kind === 'home') {
   documentTitle = entry.data.title;
   description = cleanText(entry.data.description);
   ogTitle = entry.data.title;
-  bodyClass = `bg-black white kind-page section-${spec.section}`;
+  bodyClass = `kind-page section-${spec.section}`;
 } else {
   ogTitle = spec.tax === 'tags' ? 'Tags' : 'Categories';
-  bodyClass = `bg-black white kind-taxonomy section-${spec.tax}`;
+  bodyClass = `kind-taxonomy section-${spec.tax}`;
   feed = feedHref(locale, spec.tax);
 }
 
@@ -111,7 +110,6 @@ const taxTitle = spec.kind === 'taxonomy' ? ogTitle : '';
         menu={menu}
         title={home.data.title}
         description={description}
-        image={assetUrl(home.data.featured_image)}
         isHome
       />
     )
@@ -126,7 +124,6 @@ const taxTitle = spec.kind === 'taxonomy' ? ogTitle : '';
         menu={menu}
         title={contact.data.title}
         description={description}
-        image={assetUrl(contact.data.featured_image)}
         omitText={contact.data.omit_header_text}
       />
     )
@@ -140,7 +137,6 @@ const taxTitle = spec.kind === 'taxonomy' ? ogTitle : '';
         menu={menu}
         title={listPage.data.title}
         description={description}
-        image={assetUrl(listPage.data.featured_image) ?? assetUrl(DEFAULT_IMAGE)}
       />
     )
   }
@@ -153,7 +149,7 @@ const taxTitle = spec.kind === 'taxonomy' ? ogTitle : '';
         menu={menu}
         title={entry.data.title}
         description={description}
-        image={assetUrl(entry.data.featured_image) ?? assetUrl(DEFAULT_IMAGE)}
+        eyebrow={sectionPage?.data.title}
       />
     )
   }
@@ -166,29 +162,32 @@ const taxTitle = spec.kind === 'taxonomy' ? ogTitle : '';
         menu={menu}
         title={entry.data.title}
         description={description}
-        image={assetUrl(entry.data.featured_image)}
-        omitText={entry.data.omit_header_text}
+        eyebrow={sectionPage?.data.title}
       />
     )
   }
   {
     spec.kind === 'taxonomy' && (
-      <Hero slot="header" locale={locale} route={route} menu={menu} title={taxTitle} image={assetUrl(DEFAULT_IMAGE)} />
+      <Hero slot="header" locale={locale} route={route} menu={menu} title={taxTitle} />
     )
   }
 
   {spec.kind === 'home' && home && <HomeLanding locale={locale} home={home} copy={copy} />}
   {spec.kind === 'about' && about && <AboutArticle doc={about} />}
-  {spec.kind === 'contact' && contact && <Article doc={contact} sectionTitle="" copy={copy} showMeta={false} />}
+  {spec.kind === 'contact' && contact && (
+    <Article doc={contact} sectionTitle="" copy={copy} locale={locale} showMeta={false} />
+  )}
   {
     spec.kind === 'list' && listPage && (
       <SectionList locale={locale} section={spec.section} page={listPage} docs={listDocs} copy={copy} />
     )
   }
-  {spec.kind === 'entry' && entry && spec.section === 'certifications' && <CertArticle doc={entry} copy={copy} />}
+  {spec.kind === 'entry' && entry && spec.section === 'certifications' && (
+    <CertArticle doc={entry} copy={copy} locale={locale} />
+  )}
   {
     spec.kind === 'entry' && entry && sectionPage && spec.section !== 'certifications' && (
-      <Article doc={entry} sectionTitle={sectionPage.data.title} copy={copy} />
+      <Article doc={entry} sectionTitle={sectionPage.data.title} copy={copy} locale={locale} />
     )
   }
 

@@ -34,6 +34,8 @@ const schema = z.object({
   body_classes: optionalText,
   omit_header_text: z.boolean().optional(),
   type: optionalText,
+  repo: optionalText,
+  tags: z.array(z.string()).optional(),
 });
 
 function idOf(entry: string) {
