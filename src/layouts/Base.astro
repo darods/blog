@@ -1,8 +1,9 @@
 ---
 import type { Locale } from '../i18n';
 import { ui } from '../i18n';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../lib/content';
+import { SITE_DESCRIPTION, SITE_TITLE, type MenuItem } from '../lib/content';
 import { absoluteUrl, withBase } from '../lib/urls';
+import Nav from '../components/Nav.astro';
 import SurfaceSeam from '../components/SurfaceSeam.astro';
 
 interface Props {
@@ -13,9 +14,12 @@ interface Props {
   canonical: string;
   ogTitle: string;
   feed?: string;
+  route: string;
+  menu: MenuItem[];
+  langHref?: string;
 }
 
-const { locale, documentTitle, description, bodyClass, canonical, ogTitle, feed } = Astro.props;
+const { locale, documentTitle, description, bodyClass, canonical, ogTitle, feed, route, menu, langHref } = Astro.props;
 const copy = ui[locale];
 const title = documentTitle ? `${documentTitle} | ${SITE_TITLE}` : SITE_TITLE;
 const summary = description || SITE_DESCRIPTION;
@@ -40,8 +44,8 @@ const robots = import.meta.env.PROD ? 'INDEX, FOLLOW' : 'NOINDEX, NOFOLLOW';
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     />
-    <link rel="stylesheet" href={`${withBase('css/custom.css')}?v=2026.12.24.5`} />
-    <link rel="stylesheet" href={`${withBase('css/home.css')}?v=2026.12.24.5`} />
+    <link rel="stylesheet" href={`${withBase('css/custom.css')}?v=2026.12.24.7`} />
+    <link rel="stylesheet" href={`${withBase('css/home.css')}?v=2026.12.24.7`} />
     {
       feed && (
         <>
@@ -60,8 +64,9 @@ const robots = import.meta.env.PROD ? 'INDEX, FOLLOW' : 'NOINDEX, NOFOLLOW';
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={summary} />
   </head>
-  <body class={bodyClass}>
+  <body class:list={[bodyClass, { 'nav-dark': !bodyClass.includes('section-about') }]}>
     <a class="skip-link" href="#content">{copy.skip}</a>
+    <Nav locale={locale} route={route} menu={menu} langHref={langHref} />
     <slot name="header" />
     {!bodyClass.includes('kind-home') && !bodyClass.includes('section-about') && (
       <SurfaceSeam />
@@ -73,6 +78,6 @@ const robots = import.meta.env.PROD ? 'INDEX, FOLLOW' : 'NOINDEX, NOFOLLOW';
       <SurfaceSeam />
     )}
     <slot name="footer" />
-    <script is:inline src={withBase('js/site.js')}></script>
+    <script is:inline src={`${withBase('js/site.js')}?v=2026.12.24.7`}></script>
   </body>
 </html>

@@ -1,25 +1,16 @@
 ---
-import type { Locale } from '../i18n';
-import type { MenuItem } from '../lib/content';
-import Nav from './Nav.astro';
-
 interface Props {
-  locale: Locale;
-  route: string;
-  menu: MenuItem[];
   title?: string;
   description?: string;
   eyebrow?: string;
   omitText?: boolean;
-  langHref?: string;
 }
 
-const { locale, route, menu, title, description, eyebrow, omitText = false, langHref } = Astro.props;
+const { title, description, eyebrow, omitText = false } = Astro.props;
 ---
 
 <header class="page-cover page-cover--plain page-cover--dark surface surface--dark">
   <div class="page-cover__overlay">
-    <Nav locale={locale} route={route} menu={menu} langHref={langHref} />
     <div class="page-cover__content">
       {
         !omitText && title && (

@@ -3,7 +3,7 @@ date: 2026-03-01T12:00:00-05:00
 start: "2025-09-01"
 end: "2026-03-01"
 description: "Design and deployment of cloud infrastructure with IaC (Terraform) on AWS for a large-scale legacy database migration."
-featured_image: "/images/publicis.jpg"
+featured_image: "/images/publicis-cloud.jpg"
 title: "DevOps Engineer - Publicis Sapient"
 ---
 

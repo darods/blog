@@ -2,28 +2,77 @@
   "use strict";
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nav = document.querySelector(".site-nav");
   var toggle = document.querySelector(".site-nav__toggle");
   var panel = document.getElementById("site-nav-panel");
+  var backdrop = document.querySelector(".site-nav__backdrop");
+  var lastFocus = null;
+
+  function focusables() {
+    if (!panel) return [];
+    return Array.prototype.slice.call(panel.querySelectorAll("a[href], button:not([disabled])"));
+  }
 
   function setOpen(open) {
-    if (!toggle || !panel) return;
+    if (!toggle || !panel || !nav) return;
     panel.classList.toggle("is-open", open);
+    nav.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     var label = open ? toggle.getAttribute("data-label-close") : toggle.getAttribute("data-label-open");
     if (label) toggle.setAttribute("aria-label", label);
+    if (backdrop) {
+      if (open) backdrop.removeAttribute("hidden");
+      else backdrop.setAttribute("hidden", "");
+    }
+    if (open) {
+      lastFocus = document.activeElement;
+      var first = focusables()[0];
+      if (first) first.focus();
+    } else if (lastFocus && typeof lastFocus.focus === "function") {
+      lastFocus.focus();
+    }
   }
 
-  if (toggle && panel) {
+  if (toggle && panel && nav) {
     toggle.addEventListener("click", function () {
       setOpen(toggle.getAttribute("aria-expanded") !== "true");
     });
     panel.addEventListener("click", function (event) {
       if (event.target.closest("a")) setOpen(false);
     });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+    if (backdrop) {
+      backdrop.addEventListener("click", function () {
         setOpen(false);
         toggle.focus();
+      });
+    }
+    document.addEventListener("keydown", function (event) {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      if (!open) return;
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      var items = [toggle].concat(focusables());
+      if (!items.length) return;
+      var index = items.indexOf(document.activeElement);
+      if (index === -1) {
+        event.preventDefault();
+        (event.shiftKey ? items[items.length - 1] : items[0]).focus();
+      } else if (event.shiftKey && index <= 0) {
+        event.preventDefault();
+        items[items.length - 1].focus();
+      } else if (!event.shiftKey && index === items.length - 1) {
+        event.preventDefault();
+        items[0].focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.matchMedia("(min-width: 1121px)").matches && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
       }
     });
   }
