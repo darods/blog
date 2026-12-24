@@ -17,7 +17,7 @@ interface Props {
 const { locale, route, menu, title, description, eyebrow, omitText = false, langHref } = Astro.props;
 ---
 
-<header class="page-cover page-cover--plain">
+<header class="page-cover page-cover--plain page-cover--dark surface surface--dark">
   <div class="page-cover__overlay">
     <Nav locale={locale} route={route} menu={menu} langHref={langHref} />
     <div class="page-cover__content">
@@ -25,7 +25,7 @@ const { locale, route, menu, title, description, eyebrow, omitText = false, lang
         !omitText && title && (
           <>
             {eyebrow && <p class="page-cover__eyebrow">{eyebrow}</p>}
-            <h1 class="page-cover__title">{title}</h1>
+            <h1 class="page-cover__title" data-scramble>{title}</h1>
             {description && <p class="page-cover__desc">{description}</p>}
           </>
         )

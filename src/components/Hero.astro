@@ -12,20 +12,22 @@ interface Props {
   description?: string;
   eyebrow?: string;
   isHome?: boolean;
+  dark?: boolean;
   langHref?: string;
 }
 
-const { locale, route, menu, title, description, eyebrow, isHome = false, langHref } = Astro.props;
+const { locale, route, menu, title, description, eyebrow, isHome = false, dark = false, langHref } = Astro.props;
 const copy = ui[locale];
+const onDark = isHome || dark;
 ---
 
-<header class:list={['site-hero', { 'site-hero--home': isHome }]}>
+<header class:list={['site-hero', { 'site-hero--home': isHome, 'site-hero--dark': onDark, 'surface': true, 'surface--dark': onDark }]}>
   <div class="site-hero__overlay">
     <Nav locale={locale} route={route} menu={menu} langHref={langHref} />
     <div class="site-hero__content">
-      <div class="site-hero__copy">
+      <div class="site-hero__copy js-drift">
         {(eyebrow || isHome) && <p class="site-hero__eyebrow">{eyebrow || copy.homeEyebrow}</p>}
-        <h1 class="site-hero__title">{title}</h1>
+        <h1 class="site-hero__title" data-scramble>{title}</h1>
         {description && <p class="site-hero__desc">{description}</p>}
       </div>
     </div>

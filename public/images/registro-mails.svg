@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+  <title id="title">Registro Mails architecture schematic</title>
+  <desc id="desc">Dark technical diagram of a Go indexer, ZincSearch in Docker, a chi REST API, and a Vue frontend.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0b0d"/>
+      <stop offset="1" stop-color="#16181d"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1c21"/>
+      <stop offset="1" stop-color="#111215"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.7  0 0 0 0 0.72  0 0 0 0 0.76  0 0 0 0.08 0"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <rect width="1280" height="800" filter="url(#grain)"/>
+  <g fill="none" stroke="#a1a8b3" stroke-opacity="0.18">
+    <path d="M40 40h1200v720H40z"/>
+    <path d="M40 96h1200"/>
+    <path d="M40 704h1200"/>
+  </g>
+  <text x="64" y="74" fill="#a1a8b3" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="18" letter-spacing="4">REGISTRO MAILS  /  INDEX PIPELINE</text>
+  <text x="980" y="74" fill="#ffffff" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="16" letter-spacing="3">SYS.06</text>
+
+  <g>
+    <rect x="72" y="150" width="250" height="470" fill="url(#panel)" stroke="#a1a8b3" stroke-opacity="0.45"/>
+    <text x="96" y="190" fill="#a1a8b3" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" letter-spacing="2">01  SOURCE</text>
+    <text x="96" y="236" fill="#ffffff" font-family="Instrument Sans, Segoe UI, sans-serif" font-size="28">Mail corpus</text>
+    <g fill="#d7dbe2" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15">
+      <text x="96" y="290">inbox/*.eml</text>
+      <text x="96" y="322">archive/*.eml</text>
+      <text x="96" y="354">sent/*.eml</text>
+    </g>
+    <rect x="96" y="400" width="202" height="8" fill="#2a2e36"/>
+    <rect x="96" y="400" width="148" height="8" fill="#ffffff"/>
+    <text x="96" y="450" fill="#a1a8b3" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13">FULL-TEXT FIELDS</text>
+    <text x="96" y="482" fill="#d7dbe2" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14">from · to · subject</text>
+    <text x="96" y="510" fill="#d7dbe2" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14">body · date</text>
+  </g>
+
+  <g>
+    <rect x="372" y="150" width="250" height="470" fill="url(#panel)" stroke="#a1a8b3" stroke-opacity="0.45"/>
+    <text x="396" y="190" fill="#a1a8b3" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" letter-spacing="2">02  INDEXER</text>
+    <text x="396" y="236" fill="#ffffff" font-family="Instrument Sans, Segoe UI, sans-serif" font-size="28">Go CLI</text>
+    <text x="396" y="286" fill="#d7dbe2" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15">index-bd</text>
+    <text x="396" y="318" fill="#d7dbe2" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15">parallel upload</text>
+    <g stroke="#ffffff" stroke-opacity="0.7">
+      <path d="M396 370h202"/>
+      <path d="M396 398h168"/>
+      <path d="M396 426h186"/>
+      <path d="M396 454h142"/>
+    </g>
+    <text x="396" y="520" fill="#a1a8b3" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13">4 WORKERS</text>
+  </g>
+
+  <g>
+    <rect x="672" y="150" width="250" height="470" fill="url(#panel)" stroke="#ffffff" stroke-opacity="0.55"/>
+    <text x="696" y="190" fill="#a1a8b3" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" letter-spacing="2">03  SEARCH</text>
+    <text x="696" y="236" fill="#ffffff" font-family="Instrument Sans, Segoe UI, sans-serif" font-size="28">ZincSearch</text>
+    <text x="696" y="286" fill="#d7dbe2" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15">Docker :4080</text>
+    <circle cx="797" cy="400" r="62" fill="none" stroke="#a1a8b3" stroke-opacity="0.5"/>
+    <circle cx="797" cy="400" r="34" fill="none" stroke="#ffffff" stroke-opacity="0.8"/>
+    <path d="M797 338v124M735 400h124" stroke="#a1a8b3" stroke-opacity="0.45"/>
+    <text x="696" y="520" fill="#a1a8b3" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13">INVERTED INDEX</text>
+  </g>
+
+  <g>
+    <rect x="972" y="150" width="236" height="220" fill="url(#panel)" stroke="#a1a8b3" stroke-opacity="0.45"/>
+    <text x="996" y="190" fill="#a1a8b3" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" letter-spacing="2">04  API</text>
+    <text x="996" y="236" fill="#ffffff" font-family="Instrument Sans, Segoe UI, sans-serif" font-size="28">chi</text>
+    <text x="996" y="286" fill="#d7dbe2" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15">GET /api/getZincSearch</text>
+    <text x="996" y="322" fill="#a1a8b3" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13">REST  :8081</text>
+  </g>
+
+  <g>
+    <rect x="972" y="400" width="236" height="220" fill="url(#panel)" stroke="#a1a8b3" stroke-opacity="0.45"/>
+    <text x="996" y="440" fill="#a1a8b3" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" letter-spacing="2">05  CLIENT</text>
+    <text x="996" y="486" fill="#ffffff" font-family="Instrument Sans, Segoe UI, sans-serif" font-size="28">Vue</text>
+    <rect x="996" y="516" width="188" height="28" fill="#0a0b0d" stroke="#a1a8b3" stroke-opacity="0.4"/>
+    <text x="1008" y="536" fill="#d7dbe2" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13">query mail…</text>
+    <rect x="996" y="556" width="132" height="10" fill="#2a2e36"/>
+    <rect x="996" y="574" width="168" height="10" fill="#2a2e36"/>
+  </g>
+
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5">
+    <path d="M322 385h50"/>
+    <path d="M622 385h50"/>
+    <path d="M922 260h50"/>
+    <path d="M1090 370v30"/>
+  </g>
+  <g fill="#ffffff">
+    <polygon points="372,385 360,379 360,391"/>
+    <polygon points="672,385 660,379 660,391"/>
+    <polygon points="972,260 960,254 960,266"/>
+    <polygon points="1090,400 1084,388 1096,388"/>
+  </g>
+
+  <text x="64" y="742" fill="#a1a8b3" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" letter-spacing="2">GO  ·  ZINCSEARCH  ·  DOCKER  ·  CHI  ·  VUE</text>
+</svg>

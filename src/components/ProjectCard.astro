@@ -3,6 +3,7 @@ import type { Locale, UI } from '../i18n';
 import type { Doc } from '../lib/content';
 import { fieldDate } from '../lib/content';
 import { cleanText, hugoTruncate, isoDate, monthYear, plainText } from '../lib/text';
+import { assetUrl } from '../lib/urls';
 
 interface Props {
   doc: Doc;
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const { doc, href, copy, locale } = Astro.props;
+const image = assetUrl(doc.data.featured_image);
 const dated = fieldDate(doc, 'date');
 const when = dated ? monthYear(dated, locale, true) : '';
 const datetime = dated ? isoDate(dated) : '';
@@ -20,6 +22,13 @@ const tags = doc.data.tags ?? [];
 ---
 
 <article class="project-card js-reveal">
+  {
+    image && (
+      <a class="project-card__media" href={href} tabindex="-1" aria-hidden="true">
+        <img src={image} alt="" loading="lazy" />
+      </a>
+    )
+  }
   <div class="project-card__body">
     <div class="project-card__meta">
       {when && <time class="project-card__date" datetime={datetime}>{when}</time>}

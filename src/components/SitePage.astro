@@ -137,6 +137,7 @@ const taxTitle = spec.kind === 'taxonomy' ? ogTitle : '';
         menu={menu}
         title={listPage.data.title}
         description={description}
+        dark
       />
     )
   }
@@ -150,6 +151,7 @@ const taxTitle = spec.kind === 'taxonomy' ? ogTitle : '';
         title={entry.data.title}
         description={description}
         eyebrow={sectionPage?.data.title}
+        dark
       />
     )
   }
@@ -168,7 +170,7 @@ const taxTitle = spec.kind === 'taxonomy' ? ogTitle : '';
   }
   {
     spec.kind === 'taxonomy' && (
-      <Hero slot="header" locale={locale} route={route} menu={menu} title={taxTitle} />
+      <Hero slot="header" locale={locale} route={route} menu={menu} title={taxTitle} dark />
     )
   }
 

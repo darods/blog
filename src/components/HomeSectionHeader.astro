@@ -10,11 +10,11 @@ interface Props {
 const { index, label, title, href, allLabel } = Astro.props;
 ---
 
-<header class="home-section-header">
+<header class="home-section-header js-drift">
   <div class="home-section-header__text">
     <span class="home-section-header__index">{index}</span>
     <span class="home-section-header__label">{label}</span>
-    <h2 class="home-section-header__title">{title}</h2>
+    <h2 class="home-section-header__title" data-scramble>{title}</h2>
   </div>
   <a href={href} class="home-section-header__link">
     {allLabel}

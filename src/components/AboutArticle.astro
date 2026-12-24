@@ -13,7 +13,7 @@ const portrait = assetUrl('images/darod-2025.JPG');
 
 <article class="article-page">
   <div class="article-page__inner">
-    <h1 class="about-title">{doc.data.title}</h1>
+    <h1 class="about-title" data-scramble>{doc.data.title}</h1>
     <div class="about-layout">
       <div class="about-layout__image">
         <img src={portrait} alt={doc.data.title} loading="lazy" />

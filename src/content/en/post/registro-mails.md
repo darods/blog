@@ -3,6 +3,7 @@ weight: 6
 date: 2022-11-07T12:00:00-05:00
 description: "Full-text email search engine and indexing pipeline built with a Go CLI indexer that ingests emails into ZincSearch running in Docker, a Go (chi) REST API for querying, and a Vue frontend."
 title: "Registro Mails"
+featured_image: "/images/registro-mails.svg"
 repo: "https://github.com/darods/registro-mails"
 tags: ["Go", "Vue", "Docker", "ZincSearch", "Backend"]
 ---

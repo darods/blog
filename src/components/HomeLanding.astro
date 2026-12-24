@@ -46,17 +46,19 @@ const stats = [
 ---
 
 <div class="home-landing">
+  <div class="surface-pass surface-pass--to-light" aria-hidden="true"></div>
+
   {Content && (
-    <section class="home-intro">
+    <section class="home-intro surface surface--light">
       <div class="home-intro__inner"><Content /></div>
     </section>
   )}
 
-  <section class="home-stats" aria-label="Overview">
+  <section class="home-stats surface surface--light" aria-label="Overview">
     <div class="home-stats__inner">
       {
         stats.map((stat) => (
-          <div class="home-stat">
+          <div class="home-stat js-reveal">
             <span class:list={['home-stat__value', { 'home-stat__value--skills': !stat.count }]}>
               {stat.value}
             </span>
@@ -67,64 +69,76 @@ const stats = [
     </div>
   </section>
 
-  <section class="home-band">
-    <HomeSectionHeader
-      index="01"
-      label={copy.career}
-      title={experiencePage.data.title}
-      href={localeHref(locale, 'experience')}
-      allLabel={copy.all(experiencePage.data.title)}
-    />
-    <div class="home-exp-grid">
-      {
-        experience.slice(0, HOME_LIMITS.experience).map((doc) => (
-          <HomeCard
-            doc={doc}
-            href={localeHref(locale, `experience/${entrySlug(doc.id)}`)}
-            copy={copy}
-            locale={locale}
-          />
-        ))
-      }
+  <div class="surface-pass surface-pass--to-dark" aria-hidden="true"></div>
+
+  <section class="home-band surface surface--dark">
+    <div class="home-band__inner">
+      <HomeSectionHeader
+        index="01"
+        label={copy.career}
+        title={experiencePage.data.title}
+        href={localeHref(locale, 'experience')}
+        allLabel={copy.all(experiencePage.data.title)}
+      />
+      <div class="home-exp-grid">
+        {
+          experience.slice(0, HOME_LIMITS.experience).map((doc) => (
+            <HomeCard
+              doc={doc}
+              href={localeHref(locale, `experience/${entrySlug(doc.id)}`)}
+              copy={copy}
+              locale={locale}
+            />
+          ))
+        }
+      </div>
     </div>
   </section>
 
-  <section class="home-band">
-    <HomeSectionHeader
-      index="02"
-      label={copy.selected}
-      title={projectsPage.data.title}
-      href={localeHref(locale, 'post')}
-      allLabel={copy.all(projectsPage.data.title)}
-    />
-    <div class="home-projects-grid">
-      {
-        projects.slice(0, HOME_LIMITS.projects).map((doc) => (
-          <ProjectCard
-            doc={doc}
-            href={localeHref(locale, `post/${entrySlug(doc.id)}`)}
-            copy={copy}
-            locale={locale}
-          />
-        ))
-      }
+  <div class="surface-pass surface-pass--to-light" aria-hidden="true"></div>
+
+  <section class="home-band surface surface--light">
+    <div class="home-band__inner">
+      <HomeSectionHeader
+        index="02"
+        label={copy.selected}
+        title={projectsPage.data.title}
+        href={localeHref(locale, 'post')}
+        allLabel={copy.all(projectsPage.data.title)}
+      />
+      <div class="home-projects-grid">
+        {
+          projects.slice(0, HOME_LIMITS.projects).map((doc) => (
+            <ProjectCard
+              doc={doc}
+              href={localeHref(locale, `post/${entrySlug(doc.id)}`)}
+              copy={copy}
+              locale={locale}
+            />
+          ))
+        }
+      </div>
     </div>
   </section>
 
-  <section class="home-band">
-    <HomeSectionHeader
-      index="03"
-      label={copy.speaking}
-      title={talksPage.data.title}
-      href={localeHref(locale, 'talks')}
-      allLabel={copy.all(talksPage.data.title)}
-    />
-    <div class="home-talks-grid">
-      {
-        talks.slice(0, HOME_LIMITS.talks).map((doc) => (
-          <HomeTalk doc={doc} href={localeHref(locale, `talks/${entrySlug(doc.id)}`)} locale={locale} />
-        ))
-      }
+  <div class="surface-pass surface-pass--to-dark" aria-hidden="true"></div>
+
+  <section class="home-band surface surface--dark">
+    <div class="home-band__inner">
+      <HomeSectionHeader
+        index="03"
+        label={copy.speaking}
+        title={talksPage.data.title}
+        href={localeHref(locale, 'talks')}
+        allLabel={copy.all(talksPage.data.title)}
+      />
+      <div class="home-talks-grid">
+        {
+          talks.slice(0, HOME_LIMITS.talks).map((doc) => (
+            <HomeTalk doc={doc} href={localeHref(locale, `talks/${entrySlug(doc.id)}`)} locale={locale} />
+          ))
+        }
+      </div>
     </div>
   </section>
 </div>
