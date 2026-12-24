@@ -730,10 +730,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .job-mount {
+  --job-mount-pad: 0.72rem;
   position: relative;
-  display: grid;
-  place-items: center;
-  padding: 0.72rem;
+  display: block;
+  padding: 0;
   overflow: hidden;
   background-color: #181a1f;
   background-image:
@@ -763,9 +763,14 @@ h1, h2, h3, h4, h5, h6 {
 
 .job-mount img,
 .summary-card--job .summary-card__media img,
-.summary-card--job:hover .summary-card__media img {
-  width: 100%;
-  height: 100%;
+.summary-card--job:hover .summary-card__media img,
+.home-card .job-mount img,
+.home-card:hover .job-mount img {
+  position: absolute;
+  inset: var(--job-mount-pad);
+  width: calc(100% - (var(--job-mount-pad) * 2));
+  height: calc(100% - (var(--job-mount-pad) * 2));
+  max-width: none;
   object-fit: contain;
   object-position: center;
   background: #1c1f24;

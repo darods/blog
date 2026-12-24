@@ -343,7 +343,7 @@
 
 @media (max-width: 540px) {
   .home-card__media { aspect-ratio: 16 / 10; min-height: 0; }
-  .job-mount { padding: 0.55rem; }
+  .job-mount { --job-mount-pad: 0.55rem; }
   .home-section-header { flex-direction: column; align-items: flex-start; }
   .home-talk,
   .home-talk--has-image { grid-template-columns: auto minmax(0, 1fr); }
