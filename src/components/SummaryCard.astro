@@ -26,12 +26,13 @@ const when = start
 const datetime = start ? isoDate(start) : dated ? isoDate(dated) : '';
 const blurb = cleanText(doc.data.description) || hugoTruncate(plainText(doc.body), 120);
 const label = section === 'post' ? (locale === 'es' ? 'Proyecto' : 'Project') : section.charAt(0).toUpperCase() + section.slice(1);
+const framed = section === 'experience';
 ---
 
-<a href={href} class="summary-card js-reveal">
+<a href={href} class:list={['summary-card', 'js-reveal', { 'summary-card--job': framed }]}>
   {
     image && (
-      <div class="summary-card__media">
+      <div class:list={['summary-card__media', { 'job-mount': framed }]}>
         <img src={image} alt={doc.data.title} loading="lazy" />
       </div>
     )

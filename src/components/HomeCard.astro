@@ -29,7 +29,7 @@ const blurb = cleanText(doc.data.description) || hugoTruncate(plainText(doc.body
 <a href={href} class:list={['home-card', 'js-reveal', { 'home-card--no-image': !image }]}>
   {
     image && (
-      <div class="home-card__media">
+      <div class="home-card__media job-mount">
         <img src={image} alt="" loading="eager" />
       </div>
     )

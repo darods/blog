@@ -729,6 +729,74 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateX(120%);
 }
 
+.job-mount {
+  --job-mount-pad: 0.72rem;
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  background-color: #181a1f;
+  background-image:
+    linear-gradient(rgba(197, 204, 214, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 204, 214, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, #1c1f24 0%, #181a1f 48%, #23262d 100%);
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+}
+
+.job-mount::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(#c5ccd6, #c5ccd6) top left / 12px 1px no-repeat,
+    linear-gradient(#c5ccd6, #c5ccd6) top left / 1px 12px no-repeat,
+    linear-gradient(#c5ccd6, #c5ccd6) top right / 12px 1px no-repeat,
+    linear-gradient(#c5ccd6, #c5ccd6) top right / 1px 12px no-repeat,
+    linear-gradient(#c5ccd6, #c5ccd6) bottom left / 12px 1px no-repeat,
+    linear-gradient(#c5ccd6, #c5ccd6) bottom left / 1px 12px no-repeat,
+    linear-gradient(#c5ccd6, #c5ccd6) bottom right / 12px 1px no-repeat,
+    linear-gradient(#c5ccd6, #c5ccd6) bottom right / 1px 12px no-repeat;
+  opacity: 0.78;
+}
+
+.job-mount img,
+.summary-card--job .summary-card__media img,
+.summary-card--job:hover .summary-card__media img,
+.home-card .job-mount img,
+.home-card:hover .job-mount img {
+  position: absolute;
+  inset: var(--job-mount-pad);
+  width: calc(100% - (var(--job-mount-pad) * 2));
+  height: calc(100% - (var(--job-mount-pad) * 2));
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  background: #1c1f24;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  filter: none;
+  transform: none;
+}
+
+.summary-card--job .summary-card__media {
+  background: #181a1f;
+}
+
+.summary-card--job .summary-card__media::after {
+  display: none;
+}
+
+.summary-card--job:hover .summary-card__media,
+.summary-card--job:focus-visible .summary-card__media {
+  box-shadow: inset 0 0 0 1px rgba(197, 204, 214, 0.28);
+}
+
+.summary-card--job:hover .job-mount img {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .project-card:hover .project-card__media,
   .project-card:focus-within .project-card__media {
