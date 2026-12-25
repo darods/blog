@@ -861,6 +861,18 @@ body.nav-dark .site-nav__toggle-icon {
   transform: scale(1.045);
 }
 
+.section-certifications .summary-card__media img[src*="nvidia-nca-aiio"] {
+  object-fit: contain;
+  object-position: center;
+  padding: 0.7rem;
+  background: #1c1f24;
+  transform: none;
+}
+
+.section-certifications .summary-card:hover .summary-card__media img[src*="nvidia-nca-aiio"] {
+  transform: scale(1.03);
+}
+
 .summary-card:hover .summary-card__media {
   box-shadow: inset 1px 0 0 rgba(255, 64, 96, 0.28), inset -1px 0 0 rgba(64, 196, 255, 0.28);
 }
@@ -1283,6 +1295,12 @@ body.nav-dark .site-nav__toggle-icon {
   width: 100%;
   height: auto;
   border: 1px solid var(--line);
+}
+
+.section-certifications .article-page__hero img[src*="nvidia-nca-aiio"] {
+  width: min(100%, 22rem);
+  margin-inline: auto;
+  background: #1c1f24;
 }
 
 .article-page__content form { color: var(--ink); }
