@@ -3,7 +3,7 @@ date: 2026-03-01T12:00:00-05:00
 start: "2025-09-01"
 end: "2026-03-01"
 description: "Diseño e implementación de infraestructura como código (IaC - Terraform) en AWS para una migración de base de datos a gran escala."
-featured_image: "/images/publicis-sapient.jpg"
+featured_image: "/images/publicis-sapient.png"
 title: "Ingeniero DevOps - Publicis Sapient"
 ---
 
