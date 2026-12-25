@@ -12,11 +12,14 @@ const route = '404.html';
 
 <Base
   locale={locale}
-  bodyClass="kind-404"
+  bodyClass="kind-404 nav-dark"
   canonical="/blog/404.html"
   ogTitle="404 Page not found"
+  route={route}
+  menu={menu}
+  langHref="/blog/es/404.html"
 >
-  <PageCover slot="header" locale={locale} route={route} menu={menu} title="404 Page not found" langHref="/blog/es/404.html" />
+  <PageCover slot="header" title="404 Page not found" />
   <SurfaceSeam />
   <article class="article-page">
     <div class="article-page__inner">

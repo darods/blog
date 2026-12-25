@@ -11,18 +11,14 @@ const menu = await menuItems(locale);
 
 <Base
   locale={locale}
-  bodyClass="kind-404"
+  bodyClass="kind-404 nav-dark"
   canonical="/blog/es/404.html"
   ogTitle="404 Página no encontrada"
+  route="404.html"
+  menu={menu}
+  langHref="/blog/404.html"
 >
-  <PageCover
-    slot="header"
-    locale={locale}
-    route="404.html"
-    menu={menu}
-    title="404 Página no encontrada"
-    langHref="/blog/404.html"
-  />
+  <PageCover slot="header" title="404 Página no encontrada" />
   <SurfaceSeam />
   <article class="article-page">
     <div class="article-page__inner">
