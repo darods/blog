@@ -5,7 +5,7 @@ image: /images/aws-clf-c02.png
 issuer: "Amazon Web Services"
 date: 2024-09-06
 credential_id: "CLF-C02"
-weight: 4
+weight: 5
 ---
 
 Validates fundamental understanding of AWS cloud concepts, services, pricing, and support.

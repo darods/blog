@@ -13,6 +13,7 @@ AWS · Azure · Kubernetes · Docker · Terraform · Ansible · GitHub Actions �
 ### Certificaciones
 * [AWS Certified Solutions Architect – Associate (SAA-C03)](/blog/es/certifications/aws-solutions-architect-associate/)
 * [HashiCorp Certified: Terraform Associate (HCTA0-004)](/blog/es/certifications/terraform-associate/)
+* [NVIDIA-Certified Associate: AI Infrastructure and Operations (NCA-AIIO)](/blog/es/certifications/nvidia-ai-infrastructure-operations/)
 * [Microsoft Certified: Azure Fundamentals (AZ-900)](/blog/es/certifications/azure-fundamentals/)
 * [AWS Certified Cloud Practitioner (CLF-C02)](/blog/es/certifications/cloud-practitioner/)
 
